@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<meta name="description" content="Create a polished, editable internship report with VAID Internship Report Studio. Export a selectable-text PDF.">
+<link rel="canonical" href="https://studyspace011.github.io/vaid/internship-report-studio.html">
+<title>VAID | Internship Report Studio</title>
+
+<!-- Social preview: Open Graph + Twitter/X card -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VAID">
+<meta property="og:title" content="VAID | Internship Report Studio">
+<meta property="og:description" content="Prepare your internship report, add supporting documents and export a polished PDF with VAID.">
+<meta property="og:url" content="https://studyspace011.github.io/vaid/internship-report-studio.html">
+<meta property="og:image" content="https://studyspace011.github.io/vaid/og-preview.png">
+<meta property="og:image:secure_url" content="https://studyspace011.github.io/vaid/og-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="VAID - Internship Report Studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VAID | Internship Report Studio">
+<meta name="twitter:description" content="Prepare your internship report, add supporting documents and export a polished PDF with VAID.">
+<meta name="twitter:image" content="https://studyspace011.github.io/vaid/og-preview.png">
+
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f4efe6;--card:#fff;--ink:#2b1b0e;--mute:#7a6a58;--line:#e6dccb;
+ --gold:#e8a920;--amber:#b86e00;--brown:#3a1f0a;--soft:#f1e8d8;
+ --serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,sans-serif;
+ --shadow:0 14px 38px rgba(58,31,10,.07);--radius:22px
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);padding:env(safe-area-inset-top) 0 calc(30px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+a{color:var(--amber)}
+#splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:27px;background:radial-gradient(circle at 50% 42%,#fde39a 0%,#f3c13f 45%,#a9741a 100%);transition:opacity .55s ease,visibility .55s ease}
+#splash.out{opacity:0;visibility:hidden;pointer-events:none}
+.ring{position:relative;width:176px;height:176px;display:grid;place-items:center}
+.ring:before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:var(--amber);border-right-color:var(--amber);animation:spin 2s linear infinite}
+.logo-mark{width:136px;height:136px;border-radius:50%;border:4px solid #fff8e6;background:var(--brown);color:#fde39a;display:grid;place-items:center;overflow:hidden;font:700 64px var(--serif);box-shadow:0 10px 30px rgba(58,31,10,.18)}
+.logo-mark img{width:100%;height:100%;object-fit:cover}
+#splash h1{font:700 36px var(--serif);color:var(--brown);letter-spacing:.02em}
+#splash p{font-size:11px;letter-spacing:.28em;color:#6b4513;text-transform:uppercase;margin-top:-17px}
+.bar{width:220px;height:4px;border-radius:4px;background:rgba(58,31,10,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brown);animation:fill 3s ease-out forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fill{to{width:100%}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.reveal{animation:rise .35s ease both}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(244,239,230,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand-logo{width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:var(--brown);color:#fde39a;display:grid;place-items:center;font:700 19px var(--serif);overflow:hidden;flex:none}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.brand-name{font:700 20px var(--serif);line-height:1.1}.brand-sub{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.save-state{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);padding:7px 10px;border-radius:999px;font-size:11px;color:var(--mute);white-space:nowrap}
+.save-dot{width:7px;height:7px;background:#6c9b62;border-radius:50%}
+main{max-width:900px;margin:0 auto;padding:18px 16px 50px}
+.hero{position:relative;overflow:hidden;padding:25px 23px 24px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,#fffdf8 0%,#f7eddb 100%);box-shadow:var(--shadow);margin-bottom:16px}
+.hero:after{content:"";position:absolute;width:180px;height:180px;right:-60px;top:-75px;border:1px solid rgba(184,110,0,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(232,169,32,.045),0 0 0 38px rgba(232,169,32,.035)}
+.eyebrow{color:var(--amber);font-size:10px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;margin-bottom:9px}
+.hero h1{font:700 clamp(27px,5vw,38px)/1.12 var(--serif);max-width:580px;position:relative;z-index:1}
+.hero p{color:var(--mute);font-size:13px;max-width:580px;margin-top:10px;position:relative;z-index:1}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;position:relative;z-index:1}
+.tag{border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--mute);font-size:11px;padding:6px 10px;border-radius:999px}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.progress span{border-radius:12px;background:#ede3d2;color:var(--mute);padding:9px 7px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.progress span b{display:block;color:var(--amber);font:700 17px var(--serif);margin-bottom:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 14px;box-shadow:0 5px 18px rgba(58,31,10,.035);scroll-margin-top:90px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card h2{font:700 22px/1.2 var(--serif)}
+.card-intro{color:var(--mute);font-size:12px;margin-top:5px;max-width:620px}
+.step-no{flex:none;min-width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--amber);display:grid;place-items:center;font:700 16px var(--serif)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#60452e;margin:0 0 6px}
+.req{color:#ad6b00;font-size:10px;font-weight:600}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;border:1px solid var(--line);border-radius:13px;background:#fffdf9;padding:12px 13px;font:14px/1.4 var(--sans);color:var(--ink);transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#c28a2b;box-shadow:0 0 0 3px rgba(232,169,32,.14)}
+input::placeholder,textarea::placeholder{color:#b2a18d}
+textarea{min-height:190px;resize:vertical;line-height:1.65}
+textarea.large{min-height:250px}
+.helper{font-size:11px;color:var(--mute);margin-top:6px;line-height:1.5}
+.info-strip{margin-top:14px;padding:12px 14px;border-radius:14px;background:#faf4e9;border:1px solid #eadbc2;color:#6c5239;font-size:12px;line-height:1.6}
+.course-banner{margin-top:14px;padding:15px;border:1px solid #eadbc2;border-radius:16px;background:linear-gradient(120deg,#fbf3e5,#fffdf8)}
+.course-banner strong{display:block;font:700 16px var(--serif);margin-bottom:4px}
+.course-banner span{display:block;color:var(--mute);font-size:12px}
+.section-field{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:#fffefa}
+.section-field-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.section-field-top label{font:700 16px var(--serif);color:var(--ink);margin:0}
+.template-chip{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);background:#fff0c8;border-radius:99px;padding:5px 8px;font-weight:700;white-space:nowrap}
+.section-field textarea{min-height:225px}
+.upload-list{display:flex;flex-direction:column;gap:10px}
+.upload-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);background:#fffefa;border-radius:16px}
+.upload-title{font-weight:700;font-size:13px}.upload-meta{font-size:11px;color:var(--mute);margin-top:3px}
+.file-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:12px;background:var(--soft);color:var(--brown);font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;border:1px solid #eadbc2}
+.file-btn input{display:none}
+.file-list{grid-column:1/-1;color:var(--mute);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.file-list.has{color:#6b7c45}
+.logo-upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:17px}
+.logo-upload{border:1px dashed #d8c7aa;background:#fffefa;border-radius:15px;padding:12px}
+.logo-upload label{margin-bottom:8px}
+.logo-upload input{font-size:11px;width:100%}
+.logo-preview{height:58px;display:flex;align-items:center;gap:10px;color:var(--mute);font-size:10px;margin-top:8px}
+.logo-preview img{width:48px;height:48px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff;padding:3px}
+.rating-list{display:flex;flex-direction:column;gap:9px}
+.rating-row{display:grid;grid-template-columns:minmax(0,1fr) 95px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:#fffefa}
+.rating-row span{font-size:12px;font-weight:600;line-height:1.4}
+.rating-row select{padding:8px;font-size:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 10px}
+.btn{min-height:48px;border-radius:15px;padding:13px 16px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--brown);color:#fff;box-shadow:0 8px 18px rgba(58,31,10,.14)}
+.btn.secondary{background:var(--soft);color:var(--brown);border:1px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:wait}
+.status{min-height:20px;text-align:center;color:var(--mute);font-size:11px;margin:8px 0 2px}
+.notice{padding:12px 14px;background:#fbf4e8;border:1px solid #eadbc2;border-radius:14px;color:#725637;font-size:11px;line-height:1.6;margin-top:12px}
+.notice strong{color:var(--brown)}
+.preview-wrap{display:none;margin-top:18px;border:1px solid var(--line);background:#fff;border-radius:18px;padding:10px;overflow:hidden}
+.preview-wrap.show{display:block;animation:rise .25s ease}
+.preview-wrap iframe{width:100%;height:min(72vh,760px);border:0;border-radius:10px;background:#f8f4ec}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 10px}
+.preview-head b{font:700 16px var(--serif)}
+.small-link{font-size:11px;color:var(--amber);font-weight:700;text-decoration:none}
+.bottom-note{text-align:center;color:var(--mute);font-size:10px;margin:18px 0 0}
+.toast{position:fixed;left:50%;bottom:25px;z-index:120;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--brown);color:#fff;padding:11px 16px;border-radius:13px;font-size:12px;box-shadow:var(--shadow);transition:.25s;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){header{padding:9px 13px}.brand-name{font-size:18px}.save-state{font-size:10px;padding:6px 8px}main{padding:13px 12px 35px}.hero{padding:22px 18px;border-radius:23px}.card{padding:16px;border-radius:19px}.grid{grid-template-columns:1fr;gap:11px}.field.full{grid-column:auto}.logo-upload-grid{grid-template-columns:1fr}.upload-row{grid-template-columns:minmax(0,1fr) auto;padding:11px}.file-btn{padding:9px 10px}.actions{grid-template-columns:1fr}.progress{gap:5px}.progress span{font-size:9px;padding:8px 3px}.rating-row{grid-template-columns:minmax(0,1fr) 88px}.card h2{font-size:20px}}
+@media(max-width:360px){.save-state{gap:4px;padding:6px}.brand-sub{font-size:8px}.upload-row{grid-template-columns:1fr}.file-btn{justify-self:start}.file-list{grid-column:auto}}
+</style>
+</head>
+<body>
+<div id="splash" aria-label="VAID loading screen">
+  <div class="ring"><div class="logo-mark" id="splashLogo"><img src="logo.jpg" alt="VAID logo" onerror="this.replaceWith(document.createTextNode('V'))"></div></div>
+  <h1>VAID</h1><p>INTERNSHIP REPORT STUDIO</p>
+  <div class="bar"><i></i></div>
+</div>
+<header>
+  <div class="brand">
+    <div class="brand-logo" id="headerLogo"><img src="logo.jpg" alt="VAID logo" onerror="this.replaceWith(document.createTextNode('V'))"></div>
+    <div><div class="brand-name">VAID</div><div class="brand-sub">Internship Report Studio</div></div>
+  </div>
+  
+</header>
+<div id="app">
+<main>
+  <section class="hero">
+    <div class="eyebrow">Academic Report Workspace</div>
+    <h1>Build your internship report, one section at a time.</h1>
+    <p>Complete your details, personalize the course-based report, add supporting documents and export everything as one polished PDF.</p>
+    <div class="hero-meta"><span class="tag">Session 2024-28</span><span class="tag">Academic Year 2026</span><span class="tag">120 Internship Hours</span><span class="tag">PDF Export</span></div>
+  </section>
+  <nav class="progress" aria-label="Report sections">
+    <span><b>01</b>Student details</span><span><b>02</b>Report content</span><span><b>03</b>Documents</span><span><b>04</b>Export</span>
+  </nav>
+
+  <section class="card" id="student-card">
+    <div class="card-head"><div><div class="eyebrow">Particulars</div><h2>Student &amp; Academic Details</h2><p class="card-intro">Enter the details exactly as they should appear on the report.</p></div><div class="step-no">01</div></div>
+    <div class="grid">
+      <div class="field"><label for="studentName">Full Name <span class="req">Required</span></label><input id="studentName" type="text" data-save placeholder="Enter your full name"></div>
+      <div class="field"><label for="stream">Degree / Stream <span class="req">Required</span></label><select id="stream" data-save><option value="Bachelor of Arts">Bachelor of Arts</option><option value="Bachelor of Science">Bachelor of Science</option><option value="Bachelor of Commerce">Bachelor of Commerce</option></select></div>
+      <div class="field"><label for="major">Major Subject</label><input id="major" type="text" data-save placeholder="e.g. Economics"></div>
+      <div class="field"><label for="minor">Minor Subject</label><input id="minor" type="text" data-save placeholder="e.g. History"></div>
+      <div class="field"><label for="department">Department</label><input id="department" type="text" data-save placeholder="Enter department name"></div>
+      <div class="field"><label for="registration">University Registration No.</label><input id="registration" type="text" data-save placeholder="Enter registration number"></div>
+      <div class="field"><label for="roll">College Roll No.</label><input id="roll" type="text" data-save placeholder="Enter college roll number"></div>
+      <div class="field"><label for="mentor">College Faculty Mentor</label><input id="mentor" type="text" data-save placeholder="Name of faculty mentor"></div>
+      <div class="field"><label for="semester">Semester</label><select id="semester" data-save><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option selected>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option><option>Other</option></select></div>
+      <div class="field"><label for="session">Academic Session</label><input id="session" type="text" data-save value="2024-28"></div>
+      <div class="field"><label for="year">Academic Year</label><input id="year" type="number" data-save value="2026" min="2000" max="2100"></div>
+      <div class="field"><label for="place">Place of Submission</label><input id="place" type="text" data-save value="Kishanganj"></div>
+    </div>
+  </section>
+
+  <section class="card" id="internship-card">
+    <div class="card-head"><div><div class="eyebrow">Internship information</div><h2>Course &amp; Organization</h2><p class="card-intro">The company and supervisor details are fixed. Select the course completed by the student.</p></div><div class="step-no">02</div></div>
+    <div class="grid">
+      <div class="field full"><label for="course">Internship Course / Domain <span class="req">Required</span></label>
+        <select id="course" data-save>
+          <option>Content Writing and Blogging</option>
+          <option>Digital Marketing and Social Media</option>
+          <option>Smart Accounting with Advance Excel &amp; GST</option>
+          <option selected>Smart Online Career: Learn Project Management from Scratch with AI</option>
+          <option>Teacher Training</option>
+        </select>
+      </div>
+      <div class="field"><label for="offerRef">Offer Letter Reference No.</label><input id="offerRef" type="text" data-save placeholder="SELF/2026/INT/......"></div>
+      <div class="field"><label for="startDate">Internship Start Date</label><input id="startDate" type="date" data-save></div>
+      <div class="field"><label for="endDate">Internship End Date</label><input id="endDate" type="date" data-save></div>
+      <div class="field"><label for="mode">Internship Mode</label><select id="mode" data-save><option>Online</option><option>Offline</option><option>Hybrid</option></select></div>
+    </div>
+    <div class="course-banner"><strong id="courseNameBanner">Smart Online Career: Learn Project Management from Scratch with AI</strong><span id="courseDescription">A course-specific report template will be prepared for the selected domain.</span></div>
+    <div class="info-strip"><strong>Organization:</strong> SELFCODE ACADEMY PRIVATE LIMITED &nbsp;|&nbsp; Lucknow, Uttar Pradesh<br><strong>Supervisor:</strong> Prashant Mishra &nbsp;|&nbsp; <strong>Duration:</strong> 120 Hours</div>
+  </section>
+
+  <section class="card" id="report-card">
+    <div class="card-head"><div><div class="eyebrow">Part II &amp; III</div><h2>Report Content</h2><p class="card-intro">Six detailed starter templates are provided for every course. Edit each section so it accurately describes your own internship work.</p></div><div class="step-no">03</div></div>
+    <div class="section-field">
+      <div class="section-field-top"><label for="preface">Preface</label><span class="template-chip">Included by default</span></div>
+      <textarea id="preface" class="large" data-save placeholder="A prefilled preface will appear here."></textarea>
+      <p class="helper">Your name, degree and course are filled in automatically from the details you choose above. You can edit the wording before export.</p>
+    </div>
+    <div class="section-field">
+      <div class="section-field-top"><label for="summary">Executive Summary</label><span class="template-chip">1-2 pages</span></div>
+      <textarea id="summary" class="large" data-course-field></textarea>
+      <p class="helper">A course-based summary is loaded automatically. Review and personalize it before exporting.</p>
+    </div>
+    <div class="section-field">
+      <div class="section-field-top"><label for="objectives">Objectives of Internship</label><span class="template-chip">Course template</span></div>
+      <textarea id="objectives" data-course-field></textarea>
+    </div>
+    <div class="section-field">
+      <div class="section-field-top"><label for="workDone">Work Done During Internship</label><span class="template-chip">Course template</span></div>
+      <textarea id="workDone" data-course-field></textarea>
+    </div>
+    <div class="section-field">
+      <div class="section-field-top"><label for="learning">Learning Outcomes</label><span class="template-chip">Course template</span></div>
+      <textarea id="learning" data-course-field></textarea>
+    </div>
+    <div class="section-field"><div class="section-field-top"><label for="knowledge">Knowledge Acquired</label><span class="template-chip">Course template</span></div><textarea id="knowledge" data-course-field></textarea></div>
+<div class="section-field"><div class="section-field-top"><label for="skills">Skills Learned</label><span class="template-chip">Course template</span></div><textarea id="skills" data-course-field></textarea></div>
+<div class="section-field"><div class="section-field-top"><label for="attitude">Attitude &amp; Professional Values</label><span class="template-chip">Course template</span></div><textarea id="attitude" data-course-field></textarea></div>
+<div class="section-field">
+      <div class="section-field-top"><label for="problems">Problems Faced</label><span class="template-chip">Course template</span></div>
+      <textarea id="problems" data-course-field></textarea>
+    </div>
+    <div class="section-field">
+      <div class="section-field-top"><label for="suggestions">Suggestions</label><span class="template-chip">Course template</span></div>
+      <textarea id="suggestions" data-course-field></textarea>
+    </div>
+    <div class="section-field">
+      <div class="section-field-top"><label for="conclusion">Conclusion</label><span class="template-chip">Course template</span></div>
+      <textarea id="conclusion" data-course-field></textarea>
+    </div>
+    <div class="notice"><strong>Student note:</strong> These are editable academic templates, not a claim that every activity was completed. Remove or rewrite any statement that does not match your actual work.</div>
+  </section>
+
+  
+
+  <section class="card" id="documents-card">
+    <div class="card-head"><div><div class="eyebrow">Document attachments</div><h2>Upload Supporting Documents</h2><p class="card-intro">Each document has its own optional upload box. Skip any item you do not have yet. Uploaded PDFs are merged into the final report in the correct order.</p></div><div class="step-no">05</div></div>
+    <div class="eyebrow">Part I - Preliminary Documents</div>
+    <div class="upload-list">
+      <div class="upload-row"><div><div class="upload-title">1. Copy of Consent Letter</div><div class="upload-meta">Student upload · Optional · PDF or image</div></div><label class="file-btn">＋ Choose file<input type="file" accept="application/pdf,image/*" multiple data-upload="consent"></label><div class="file-list" id="files-consent">No file selected - can be skipped</div></div>
+      <div class="upload-row"><div><div class="upload-title">2. Copy of Acceptance Letter</div><div class="upload-meta">Student upload · Optional · PDF or image</div></div><label class="file-btn">＋ Choose file<input type="file" accept="application/pdf,image/*" multiple data-upload="acceptance"></label><div class="file-list" id="files-acceptance">No file selected - can be skipped</div></div>
+      <div class="upload-row"><div><div class="upload-title">3. Internship Completion Certificate</div><div class="upload-meta">Student upload · Optional · PDF or image</div></div><label class="file-btn">＋ Choose file<input type="file" accept="application/pdf,image/*" multiple data-upload="completion"></label><div class="file-list" id="files-completion">No file selected - can be skipped</div></div>
+      <div class="upload-row"><div><div class="upload-title">4. Certificate from College Mentor / Department (Annexure-IV)</div><div class="upload-meta">Student upload · Optional · PDF or image</div></div><label class="file-btn">＋ Choose file<input type="file" accept="application/pdf,image/*" multiple data-upload="mentorCertificate"></label><div class="file-list" id="files-mentorCertificate">No file selected - can be skipped</div></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:22px">Part IV - End Attachments / Annexures</div>
+    <div class="upload-list">
+      <div class="upload-row"><div><div class="upload-title">Main Project Report (20-40 pages, PDF)</div><div class="upload-meta">Your separately prepared report as one PDF · Optional · Placed after the Conclusion and counted in the Index</div></div><label class="file-btn">＋ Choose files<input type="file" accept="application/pdf,image/*" multiple data-upload="mainReport"></label><div class="file-list" id="files-mainReport">No file selected - can be skipped</div></div>
+      <div class="upload-row"><div><div class="upload-title">1. Attendance Sheet / Log (Annexure-VII)</div><div class="upload-meta">Supervisor-signed attendance sheet showing at least 80% attendance · Optional · PDF or image</div></div><label class="file-btn">＋ Choose file<input type="file" accept="application/pdf,image/*" multiple data-upload="attendance"></label><div class="file-list" id="files-attendance">No file selected - can be skipped</div></div>
+      <div class="upload-row"><div><div class="upload-title">2. Daily Work Report / Log Book</div><div class="upload-meta">Company-provided log book · Student upload · Optional · PDF or image</div></div><label class="file-btn">＋ Choose file<input type="file" accept="application/pdf,image/*" multiple data-upload="logbook"></label><div class="file-list" id="files-logbook">No file selected - can be skipped</div></div>
+      <div class="upload-row"><div><div class="upload-title">3. Photographs / Evidence (G.I. Tagged Photos)</div><div class="upload-meta">Activity photographs, dashboards, assignments or meeting evidence · Optional · Images or PDF</div></div><label class="file-btn">＋ Choose files<input type="file" accept="application/pdf,image/*" multiple data-upload="evidence"></label><div class="file-list" id="files-evidence">No file selected - can be skipped</div></div>
+      <div class="upload-row"><div><div class="upload-title">4. Completed External Student Feedback Form</div><div class="upload-meta">Optional, only if your college provides a separate form · PDF or image</div></div><label class="file-btn">＋ Choose file<input type="file" accept="application/pdf,image/*" multiple data-upload="externalFeedback"></label><div class="file-list" id="files-externalFeedback">No file selected - can be skipped</div></div>
+    </div>
+    <div class="notice"><strong>Important:</strong> Nothing you type is saved on this device. If you close or refresh the page, fill the form and select the files again.</div>
+  </section>
+
+  <section class="card" id="export-card">
+    <div class="card-head"><div><div class="eyebrow">Final report</div><h2>Preview &amp; Download</h2><p class="card-intro">The generated report uses selectable PDF text, not full-page JPG screenshots. Uploaded PDFs are merged as PDF pages; uploaded images remain images.</p></div><div class="step-no">06</div></div>
+    <div class="info-strip"><strong>Final PDF order:</strong> Cover, Declaration, Acknowledgement, uploaded certificates, Index, Preface, Executive Summary, Organization, report chapters, Main Project Report (if uploaded), Attendance, Log Book, Photographs, Student Feedback Form.</div>
+    
+    <div class="actions">
+      <button class="btn secondary" id="previewBtn" type="button">◉ Preview PDF</button>
+      <button class="btn primary" id="downloadBtn" type="button">↓ Download Final PDF</button>
+    </div>
+    <div class="status" id="status" aria-live="polite">Fill the form, then preview or download the PDF.</div>
+    <div class="preview-wrap" id="previewWrap"><div class="preview-head"><b>PDF Preview</b><span><a href="#" class="small-link" id="previewOpen" target="_blank" rel="noopener">Open in new tab</a> &nbsp; <a href="#" class="small-link" id="previewDownload">Download this PDF</a></span></div><iframe id="previewFrame" title="Internship report PDF preview"></iframe></div>
+  </section>
+  <p class="bottom-note">VAID · Internship Report Studio<br>Made for students, with care.</p>
+</main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script>
+'use strict';
+const ORG='SELFCODE ACADEMY PRIVATE LIMITED';
+const SUPERVISOR='Prashant Mishra';
+const STORAGE_KEY='vaid_internship_report_studio_v1';
+const COURSE_IDS=[
+ 'Content Writing and Blogging',
+ 'Digital Marketing and Social Media',
+ 'Smart Accounting with Advance Excel & GST',
+ 'Smart Online Career: Learn Project Management from Scratch with AI',
+ 'Teacher Training'
+];
+const COURSE_DESCRIPTIONS={
+ 'Content Writing and Blogging':'Research, plan and produce clear, audience-focused written content and blog material.',
+ 'Digital Marketing and Social Media':'Understand digital channels, social media planning, content strategy and performance indicators.',
+ 'Smart Accounting with Advance Excel & GST':'Practice accounting records, spreadsheet skills, data accuracy and introductory GST concepts.',
+ 'Smart Online Career: Learn Project Management from Scratch with AI':'Explore project planning, task coordination, timelines, risk awareness and responsible AI-assisted work.',
+ 'Teacher Training':'Develop lesson planning, teaching methods, classroom communication and student assessment skills.'
+};
+
+// Course-specific, editable starter text. Students should personalize it to reflect work actually completed.
+const TEMPLATES={
+'Content Writing and Blogging':{
+ summary:`This internship in Content Writing and Blogging provided an opportunity to understand how written information is planned, researched, organized and presented for a defined audience. The learning area covered the basic writing process, topic selection, content research, outlining, drafting, editing and the structure of a blog article. It also introduced the relationship between useful content, reader intent, clarity and basic search visibility.\n\nThe internship activities were designed to connect academic communication skills with practical content development. Through the course material, practice tasks and assigned activities, I explored how a writer moves from an initial topic to a structured draft, checks the reliability of information, uses headings to guide readers and revises language for accuracy and readability.\n\nThe experience strengthened my understanding of written communication, research discipline, time management and revision. It also highlighted the importance of originality, responsible use of sources and adapting tone to the purpose of a piece. The report presents the objectives, activities, learning outcomes, difficulties, suggestions and overall conclusion of the internship. Specific examples and completed tasks should be added to match my actual work.` ,
+ objectives:`The primary objective of this internship was to understand the practical process of creating informative, original and reader-friendly written content. It aimed to develop the ability to identify a suitable topic, understand the intended audience and organize information in a logical sequence before beginning a draft.\n\nA further objective was to improve research skills by locating relevant information, comparing sources and distinguishing useful facts from unsupported claims. The course also aimed to develop an understanding of blog structure, including titles, introductions, subheadings, body sections and conclusions.\n\nThe internship was intended to strengthen grammar, vocabulary, sentence construction, editing and proofreading skills. It also introduced basic search-friendly writing practices, such as using relevant terms naturally, writing descriptive headings and preparing content that answers a reader's likely questions.\n\nAnother objective was to understand the importance of originality, proper attribution, deadlines and feedback in a content workflow. Overall, the internship sought to connect classroom communication skills with practical writing tasks and build confidence in preparing structured digital content.`,
+ work:`During the internship, I was introduced to the stages involved in developing a written article or blog post, beginning with topic selection and basic research. The learning activities involved understanding the purpose of a piece, identifying its likely readers and preparing a simple outline before drafting. I studied how a clear heading structure helps readers follow an article and how an introduction should establish the subject without unnecessary detail.\n\nThe practice work focused on developing paragraphs around a central idea, maintaining a consistent tone and arranging information in a logical order. I reviewed examples of blog content to understand the use of titles, subheadings, short paragraphs, transitions and concluding remarks. Where assigned, I worked on draft preparation and revision, checking sentence clarity, spelling, grammar and repetition.\n\nI also explored basic search-friendly content practices, including the natural placement of topic-related terms and the importance of writing for people rather than repeating keywords. Research notes and draft material were reviewed to improve accuracy and readability. The exact article topics, links, drafts and assignments completed during the internship should be inserted here as personal evidence of work.`,
+ learning:`The internship improved my understanding of the complete content-writing process, from selecting a subject to preparing and revising a structured draft. I learned that effective writing depends not only on language but also on understanding the audience, setting a clear purpose and arranging information in a useful sequence.\n\nI developed a more systematic approach to research by checking whether a source is relevant, reliable and appropriate for the topic. I also gained practice in preparing outlines, writing focused paragraphs, using informative headings and improving flow between ideas. Editing and proofreading helped me recognize the value of simple language, correct grammar and consistency.\n\nThe course introduced basic awareness of blog formatting and search visibility. I understood that content should answer the reader's needs and that keywords should be used naturally rather than forced into sentences. The experience also reinforced originality, ethical use of information, deadline management and the ability to revise work after feedback. These skills can support future academic writing and professional communication.`,
+ problems:`One challenge was narrowing a broad subject into a clear and manageable article topic. At the beginning, it could be difficult to decide which information was essential and which details would distract from the main purpose. Finding reliable material and comparing information from different sources also required care.\n\nAnother difficulty was maintaining a natural writing style while following a planned structure. It took practice to write concise paragraphs, avoid repetition and connect sections smoothly. Applying basic search-friendly practices without making the content sound artificial was also an area that required attention.\n\nEditing could take longer than expected because improving a draft involves more than correcting spelling. It requires checking meaning, accuracy, tone and consistency. Where applicable, limited practice time, internet access or unfamiliarity with writing tools may also affect progress. The actual difficulties experienced should be recorded here, along with the steps taken to address them.`,
+ suggestions:`The programme could be strengthened by providing more practical writing briefs based on different audiences and purposes, such as informational blogs, product explainers, educational articles and short website content. A clear sample brief with the target audience, word range, tone and expected structure would help students understand the task before writing.\n\nRegular mentor feedback on topic selection, research quality, structure and editing would make improvement easier to track. A short checklist for source verification, originality, grammar and final proofreading could also support consistent work.\n\nIt would be useful to include guided exercises on building outlines, rewriting unclear paragraphs, preparing headlines and reviewing content after publication. Students could also benefit from examples of ethical citation and responsible use of AI-assisted writing tools. These suggestions are intended to make the learning experience more practice-oriented and measurable.`,
+ conclusion:`The internship in Content Writing and Blogging provided a useful introduction to the planning, research, drafting and editing of digital written content. It helped me understand that effective content is created through a sequence of decisions rather than through writing alone. Topic selection, audience awareness, source checking, logical organization and revision all contribute to a clear final piece.\n\nThe course strengthened my communication and research awareness while introducing basic blog structure and search-friendly writing practices. It also highlighted the importance of originality, accuracy, deadlines and feedback in professional content work. The challenges experienced during the learning process helped me recognize areas that need further practice, particularly concise writing, source evaluation and editing.\n\nOverall, the internship was a valuable opportunity to connect academic communication skills with practical content development. The knowledge gained can support future academic assignments and entry-level writing responsibilities. The final report should be read together with the actual assignments and supporting documents attached by the student.`
+},
+'Digital Marketing and Social Media':{
+ summary:`This internship in Digital Marketing and Social Media introduced the practical role of online channels in communicating with audiences, presenting information and supporting organizational goals. The course area covered the basic digital marketing environment, audience identification, social media platforms, content planning, post formats, messaging and introductory performance indicators.\n\nThe learning activities connected marketing concepts with the preparation and evaluation of digital content. I explored why a communication objective should be defined before selecting a platform, how audience needs influence the tone and format of a post, and why a content calendar can make publishing more consistent. The course also introduced the importance of reviewing engagement indicators and using observations to improve future content.\n\nThe internship helped me understand that digital marketing requires planning, clear communication, creativity and responsible handling of information. It developed awareness of online brand presentation, teamwork and task scheduling. This report summarizes the objectives, activities, skills gained, difficulties and suggestions related to the internship. The student should add the actual campaigns, posts, tools and assignments completed during the programme.` ,
+ objectives:`The main objective of this internship was to understand the basic principles of digital marketing and the role of social media in communicating with a defined audience. It aimed to introduce the purpose of major digital channels and explain how organizations use online platforms to share information, build awareness and maintain communication with users.\n\nAnother objective was to learn how to identify a target audience and select suitable content formats according to the objective of a message. The internship aimed to develop basic skills in preparing captions, planning posts, organizing content themes and maintaining a simple publishing schedule.\n\nThe course also sought to introduce introductory performance indicators, such as reach, impressions, engagement and audience response, so that students could understand how online content is reviewed. It aimed to build awareness of brand consistency, communication ethics, accuracy and responsible online behaviour.\n\nOverall, the objective was to connect marketing concepts with practical digital communication activities while improving creativity, planning, observation and time-management skills.`,
+ work:`During the internship, I studied the basic digital marketing process and the way different online channels are used for communication. The learning activities included identifying the purpose of a digital message, considering the intended audience and understanding how platform characteristics affect the format and presentation of content.\n\nI explored social media content planning through themes, post ideas, captions and a simple content calendar. The practice work involved reviewing examples of posts and observing how a clear message, suitable visual, relevant wording and consistent presentation can support audience understanding. Where assigned, I prepared or reviewed draft captions and content ideas for a selected topic or campaign objective.\n\nThe course introduced basic indicators used to review digital content, including reach, impressions and engagement. I learned why performance observations should be interpreted in relation to the objective of a post rather than viewed as numbers alone. The student should add the actual platforms, sample posts, campaign exercises, schedules or reports completed during the internship so that this section reflects personal work accurately.`,
+ learning:`The internship developed my understanding of how digital marketing activities are planned around an objective and a target audience. I learned that a platform should be selected according to where the intended audience is active and what type of communication is required. The course also improved my awareness of content formats, captions, calls to action and consistent brand presentation.\n\nI gained introductory experience in organizing content ideas into a schedule and understanding why a regular publishing plan can support communication. Reviewing sample content helped me notice the importance of clarity, relevance, visual balance and an appropriate tone. I also became familiar with basic performance terms such as reach, impressions and engagement, and how they can help evaluate audience response.\n\nThe programme reinforced skills in planning, creativity, online research, communication and time management. It also highlighted the need to verify information, respect audience privacy, avoid misleading claims and behave responsibly on social platforms. These learnings provide a foundation for further study of digital marketing and social media management.`,
+ problems:`A key challenge was understanding how the same message may need to be adapted for different social media platforms and audience groups. Selecting a suitable tone, content format and level of detail required careful consideration. It could also be difficult to balance creativity with accuracy and consistency in brand communication.\n\nPlanning several posts in a logical sequence required attention to timing and the relationship between individual messages. Understanding performance indicators was another learning challenge because numbers such as reach or engagement need context before conclusions can be drawn. Limited access to live analytics or practice accounts may also restrict hands-on learning.\n\nWhere applicable, internet connectivity, unfamiliarity with platform tools or time constraints affected the completion of activities. This section should be personalized with the actual problems encountered and the methods used to resolve them, such as reviewing examples, seeking clarification or revising a content plan.`,
+ suggestions:`The course could include more practical projects in which students plan a small social media campaign from the initial objective to content scheduling and review. A sample organization brief, audience profile and brand guide would help students prepare communication that is consistent and purposeful.\n\nGuided practice with sample analytics dashboards would improve understanding of reach, impressions, engagement and audience response. Mentors could provide feedback on captions, visual selection, content calendars and the suitability of calls to action.\n\nThe programme could also include sessions on platform-specific formats, accessibility, copyright, privacy, misinformation and responsible digital communication. A final project portfolio containing a content plan, sample posts and a short performance reflection would make learning outcomes easier to demonstrate.`,
+ conclusion:`The Digital Marketing and Social Media internship provided an introduction to the planning and delivery of online communication. It helped me understand the importance of defining an objective, identifying an audience and selecting suitable channels and content formats. The course also demonstrated how a content calendar can support consistent publishing and how introductory performance indicators can be used to review audience response.\n\nThe learning experience strengthened my awareness of digital communication, content planning, creativity and online responsibility. It also highlighted areas that require continued practice, particularly platform-specific content, interpreting analytics and preparing a coherent campaign plan.\n\nOverall, the internship connected marketing concepts with practical digital activities and provided a foundation for further learning in social media and online promotion. The actual posts, plans, assignments and evidence completed by the student should be included with this report to demonstrate the work undertaken.`
+},
+'Smart Accounting with Advance Excel & GST':{
+ summary:`This internship in Smart Accounting with Advance Excel and GST introduced practical concepts related to organizing financial information, maintaining basic records and using spreadsheets to support accounting work. The learning area combined introductory accounting processes with spreadsheet functions, structured data entry, calculations and an overview of GST-related concepts.\n\nThe course activities focused on understanding why accurate records are important, how transaction information can be organized and how spreadsheet tools can assist with calculations and summaries. I explored the use of rows, columns, formulas, formatting and basic data checks to prepare information in a clear and reviewable form. The course also introduced the broad purpose of GST and the role of tax-related details in invoices and accounting records.\n\nThe internship strengthened my awareness of numerical accuracy, organized documentation and careful verification. It provided a starting point for understanding how spreadsheet skills can support routine accounting tasks. This report describes the objectives, work, learning outcomes, difficulties and suggestions. The actual worksheets, practice exercises and tasks completed should be added by the student.`,
+ objectives:`The primary objective of this internship was to understand basic accounting practices and the role of organized financial records in business activities. It aimed to develop awareness of how transactions are recorded, classified and reviewed, and why accuracy and consistency are essential in accounting work.\n\nA second objective was to improve practical spreadsheet skills through the use of Microsoft Excel or compatible spreadsheet software. The course aimed to introduce structured data entry, cell formatting, basic formulas, calculations, tables and simple summaries that can support routine accounting tasks.\n\nThe internship also aimed to provide an introductory understanding of GST concepts, including the purpose of tax information in invoices and the broad distinction between taxable value and tax amount. It sought to help students interpret sample accounting data and perform guided calculations without treating the exercises as professional tax filing advice.\n\nOverall, the objective was to connect accounting concepts with spreadsheet-based practice while improving accuracy, documentation, numerical reasoning and attention to detail.`,
+ work:`During the internship, I studied basic accounting records and the importance of maintaining clear, complete and well-organized transaction information. The learning activities introduced common record-keeping ideas and the need to check dates, descriptions, amounts and classifications before using information in a summary.\n\nThe Excel component focused on preparing structured worksheets and using spreadsheet features to organize data. I explored cell references, formatting, basic arithmetic formulas and simple functions for calculating totals and reviewing information. Practice activities helped me understand how a well-arranged spreadsheet can make entries easier to read and calculations easier to verify.\n\nThe GST component introduced the purpose of GST-related details in business documentation and the use of sample figures for basic calculations. Where assigned, I worked through practice examples involving taxable values and tax amounts and reviewed sample invoice fields. The exact worksheets, formulas, sample entries and course tasks completed should be described here. No actual return filing or professional tax certification should be claimed unless it was genuinely undertaken under appropriate authorization.`,
+ learning:`The internship improved my understanding of basic accounting records and why financial information must be recorded accurately and consistently. I learned that even a small entry error can affect a later total or summary, making verification an important part of accounting work.\n\nI developed practical awareness of spreadsheet organization, cell formatting, formulas and basic calculations. I understood how formulas can reduce repetitive manual work, while also recognizing that their results must be checked against the source data. Preparing structured worksheets improved my ability to arrange numerical information in a readable format.\n\nThe introductory GST activities helped me recognize common tax-related information that may appear in invoices and accounting exercises. The course also strengthened attention to detail, numerical confidence, documentation habits and responsible handling of financial data. These skills provide a foundation for more advanced accounting, Excel and taxation study.`,
+ problems:`One challenge was becoming familiar with spreadsheet formulas and understanding how cell references affect calculations. A formula may produce an incorrect result if the wrong cells are selected or data is entered inconsistently, so careful checking was necessary.\n\nAnother difficulty was keeping a worksheet clear while entering several types of information. Choosing suitable headings, formats and number displays required practice. Understanding the relationship between accounting concepts and spreadsheet calculations also took time, particularly when reviewing sample transactions or summaries.\n\nThe introductory GST exercises required attention to the values and tax information supplied in each example. It was important not to confuse a learning calculation with an actual tax filing process. The student should describe any specific software, data, formula or concept that was difficult and explain how it was resolved through practice, guidance or verification.`,
+ suggestions:`The programme could provide more step-by-step accounting exercises using realistic but fictional business data. Students would benefit from completing a small cycle of sample entries, checking balances, preparing summaries and reviewing the final worksheet for errors.\n\nMore guided Excel practice on formulas, sorting, filtering, data validation and formatting would help learners develop confidence. Short troubleshooting exercises could demonstrate how to identify incorrect cell references or inconsistent entries.\n\nFor the GST component, annotated sample invoices and clearly explained calculation exercises would make the concepts easier to follow. A glossary of basic terms and a reminder to distinguish educational exercises from professional tax advice would also be useful. A final spreadsheet-based assignment could help students demonstrate accuracy and organization.`,
+ conclusion:`The Smart Accounting with Advance Excel and GST internship provided a useful introduction to accounting records, spreadsheet-based organization and basic GST concepts. It helped me understand the importance of accurate data entry, consistent documentation and verification when working with financial information.\n\nThe Excel activities improved my awareness of formulas, cell references, formatting and simple calculations. The accounting and GST exercises showed how organized records and clear worksheets can support routine financial tasks. At the same time, the course highlighted the need for continued practice in checking calculations and understanding accounting terminology.\n\nOverall, the internship connected classroom concepts with practical spreadsheet exercises and strengthened my attention to detail and numerical organization. The worksheets and tasks actually completed should be attached or described as evidence of learning. Any professional accounting or tax responsibilities should only be stated if they were genuinely performed under appropriate supervision.`
+},
+'Smart Online Career: Learn Project Management from Scratch with AI':{
+ summary:`This internship in Smart Online Career: Learn Project Management from Scratch with AI introduced the basic principles used to plan, organize, monitor and complete a project. The learning area covered project objectives, scope, task breakdown, scheduling, milestones, responsibilities, communication and introductory risk awareness. It also explored how digital tools and AI-assisted systems may support planning and documentation when used carefully.\n\nThe course connected project management concepts with online learning activities and practical assignments. I explored why a project needs a clear outcome, how larger activities can be divided into smaller tasks and how timelines help track progress. The AI component introduced the possibility of using well-written prompts to organize ideas, prepare drafts or review information, while emphasizing that outputs must be checked for accuracy and relevance.\n\nThe internship strengthened my understanding of structured work, coordination, deadlines and responsible use of digital tools. This report summarizes the objectives, activities, learning outcomes, difficulties, suggestions and conclusion of the programme. Specific project exercises, tools, dashboards and assignments actually completed should be added by the student.`,
+ objectives:`The main objective of this internship was to understand the fundamentals of project management and the stages involved in moving from an idea to a planned set of activities. It aimed to develop awareness of project objectives, scope, deliverables, tasks, milestones and timelines.\n\nAnother objective was to learn how a project can be divided into manageable tasks and how responsibilities and deadlines can be organized. The course sought to introduce basic planning tools, progress tracking, communication practices and the importance of reviewing work against an agreed objective.\n\nThe internship also aimed to build introductory awareness of project risks, resource limitations and coordination challenges. It introduced AI-assisted tools as possible support for brainstorming, outlining, summarizing and preparing drafts, while emphasizing human review, accuracy, privacy and responsible use.\n\nOverall, the objective was to improve structured thinking, organization, communication, time management and confidence in working with digital project-planning methods.`,
+ work:`During the internship, I studied the basic project management process, beginning with the identification of a project goal and the expected outcome. The learning activities explored how scope and deliverables can be described clearly so that the work remains focused. I also reviewed how a large activity can be divided into smaller tasks and arranged in a logical sequence.\n\nThe practice work introduced simple planning methods such as task lists, timelines, milestones and progress tracking. I explored how responsibilities and due dates can be recorded and why regular updates help identify delays or incomplete work. The course also discussed communication and coordination as important parts of online project work.\n\nThe AI-related activities introduced the use of prompts to organize information, generate initial ideas or prepare a first draft of project documentation. I learned that AI outputs require verification and should not be treated as automatically correct. Add the actual project topic, task board, planning worksheet, AI-assisted exercise, dashboard or assignment completed during the internship so this section reflects personal experience.`,
+ learning:`The internship improved my understanding of project management as a structured process involving objectives, scope, tasks, timelines and review. I learned that a clear goal helps guide decisions and that breaking work into smaller tasks makes responsibilities and progress easier to understand.\n\nI developed awareness of milestones, deadlines and task tracking, and why regular communication is necessary when work is completed online. The course helped me recognize that planning is not limited to preparing a schedule; it also involves identifying possible risks, reviewing progress and adjusting tasks when circumstances change.\n\nThe AI component introduced practical possibilities for brainstorming, summarizing and preparing draft material. It also reinforced the need to check facts, protect private information, disclose assistance where required and use human judgment before relying on generated content. Overall, the course strengthened organization, analytical thinking, digital awareness, communication and time management.`,
+ problems:`One challenge was understanding how project scope, deliverables, tasks and milestones relate to one another. At first, a broad project goal could be difficult to convert into smaller and clearly defined activities. Estimating the time required for each task and arranging them in a realistic sequence also required practice.\n\nOnline coordination can create difficulties when instructions are unclear, updates are delayed or responsibilities are not recorded in one place. Learning to monitor progress without overlooking task dependencies was another area that required attention.\n\nAI-assisted tools also presented a learning challenge because the quality of an output depends on the prompt and the information supplied. Generated content may be incomplete or incorrect, so it needs review. The student should add the actual problems faced, such as connectivity, unfamiliar software, scheduling or unclear instructions, and explain the steps taken to address them.`,
+ suggestions:`The programme could include a complete guided project in which students prepare a project brief, define scope, create a task breakdown, set milestones and review progress using a simple dashboard. A sample project with realistic deadlines and changing requirements would make the learning more practical.\n\nMore demonstrations of task boards, shared documents and online collaboration tools would help students understand how information is recorded and updated. Short sessions on risk identification, task dependencies and progress reporting could improve planning skills.\n\nThe AI component could include examples of effective prompts, output verification, privacy protection, citation and responsible use. Students could compare an AI-generated draft with verified information and explain what they changed. A final project portfolio containing the plan, task tracker, progress reflection and lessons learned would make outcomes easier to assess.`,
+ conclusion:`The Smart Online Career: Learn Project Management from Scratch with AI internship provided a practical introduction to organizing work through clear objectives, defined tasks, timelines and progress review. It helped me understand how a broad goal can be divided into manageable activities and why communication and coordination matter in online work.\n\nThe course strengthened my awareness of planning, scheduling, milestones, task tracking and risk considerations. It also introduced AI-assisted tools as a support for brainstorming and documentation, while highlighting the importance of verification, privacy and human judgment. The learning experience showed that digital tools are useful when they support a clear process rather than replace critical thinking.\n\nOverall, the internship improved my structured thinking, organization and confidence in digital project work. The actual project exercises, dashboards, planning documents and assignments completed should be described or attached as evidence of the student's work.`
+},
+'Teacher Training':{
+ summary:`This internship in Teacher Training introduced the knowledge and practical preparation involved in planning and delivering effective learning experiences. The course area covered lesson objectives, content organization, teaching methods, classroom communication, learning resources and introductory assessment practices. It also highlighted the importance of understanding learner needs and creating an inclusive and supportive learning environment.\n\nThe learning activities connected educational ideas with practical teaching preparation. I explored how a lesson can be organized around clear outcomes, how explanations and examples can support understanding and how questions or short activities can help a teacher check learning. The programme also introduced reflection as a way to review a lesson and identify improvements.\n\nThe internship strengthened my awareness of communication, preparation, patience, organization and learner-focused teaching. This report presents the objectives, activities, learning outcomes, challenges, suggestions and conclusion. The student should add the actual lesson plans, practice teaching activities, observations, assignments or teaching aids completed during the internship.`,
+ objectives:`The primary objective of this internship was to understand the basic responsibilities and preparation involved in teaching. It aimed to develop awareness of how teachers plan lessons, define learning objectives, organize subject matter and select appropriate methods for explaining concepts.\n\nAnother objective was to improve communication and presentation skills so that information can be shared clearly with learners. The course aimed to introduce the use of examples, questioning, discussion and simple teaching-learning materials to make lessons more engaging and understandable.\n\nThe internship also sought to develop introductory knowledge of classroom organization, learner participation, inclusive teaching and assessment. It aimed to help students understand how questions, activities and feedback can be used to review whether learning objectives have been achieved.\n\nOverall, the objective was to connect educational theory with practical teaching preparation while strengthening confidence, patience, planning, communication and reflective learning.`,
+ work:`During the internship, I studied the basic process of planning a lesson and identifying what learners should understand by the end of a session. The learning activities introduced the preparation of a lesson outline, selection of key points and arrangement of content from simpler ideas to more detailed concepts.\n\nI explored different ways of presenting information, including explanation, examples, question-and-answer activities and the use of suitable teaching-learning materials. The course highlighted the importance of clear instructions, appropriate language and checking learner understanding during a lesson. Where assigned, I prepared lesson notes, teaching aids or practice activities and reviewed how these could support a learning objective.\n\nThe programme also introduced classroom organization, learner participation and basic assessment through questions or short tasks. Reflection on practice activities helped identify areas for improvement in timing, clarity and presentation. The student should add the actual subject, lesson plan, demonstration, classroom observation, worksheet or teaching task completed during the internship.`,
+ learning:`The internship improved my understanding of lesson planning and the importance of setting clear learning objectives before presenting a topic. I learned that lesson content should be organized in a logical sequence and explained with language and examples that are suitable for the learners.\n\nI developed awareness of teaching methods, questioning, discussion and teaching-learning materials. These approaches can encourage participation and help a teacher identify whether students have understood a concept. The course also strengthened my understanding of classroom organization, time management and the need to create a respectful and inclusive learning environment.\n\nThe learning activities highlighted assessment and feedback as part of teaching rather than as separate final steps. I recognized the value of reflecting on a lesson, identifying unclear explanations and making adjustments. Overall, the internship supported communication, preparation, patience, confidence and a learner-focused approach to education.`,
+ problems:`One challenge was converting a broad topic into a lesson with clear and achievable learning objectives. Deciding how much content could be covered within a given time also required planning. It could be difficult to choose examples that were simple enough to explain a concept while remaining relevant to the subject.\n\nMaintaining learner attention and encouraging participation can be challenging, particularly when learners have different levels of prior knowledge. Preparing teaching materials and arranging a lesson in a smooth sequence also required practice. During a practice presentation, managing time and speaking with confidence may require additional effort.\n\nWhere applicable, limited opportunities for live practice, unfamiliar teaching aids or difficulty assessing understanding were further challenges. The student should replace or expand these points with the actual difficulties experienced and describe how feedback, preparation or additional practice helped address them.`,
+ suggestions:`The programme could include more supervised micro-teaching sessions in which students prepare and deliver short lessons, receive structured feedback and repeat the activity after making improvements. A clear lesson-plan format with objectives, prior knowledge, teaching steps, learning materials and assessment would support consistent preparation.\n\nIt would be helpful to include practice in designing worksheets, visual aids and short assessment activities. Examples of inclusive teaching strategies and ways to support learners with different levels of understanding could make the course more comprehensive.\n\nMentors could provide feedback on voice, explanation, board or slide use, questioning and classroom interaction. A final teaching portfolio containing a lesson plan, teaching aid, assessment activity and reflection note would allow students to demonstrate their progress and identify future learning needs.`,
+ conclusion:`The Teacher Training internship provided a useful introduction to lesson preparation, teaching methods, classroom communication and assessment. It helped me understand that effective teaching requires clear objectives, organized content, suitable examples and attention to the needs of learners.\n\nThe course strengthened my awareness of lesson planning, learner participation, teaching-learning materials and feedback. It also highlighted the importance of patience, time management, inclusive communication and reflection. The challenges experienced during the programme showed that teaching confidence and classroom skills improve through preparation, practice and constructive feedback.\n\nOverall, the internship connected educational concepts with practical teaching preparation and provided a foundation for further development in the field of education. The actual lesson plans, observations, practice sessions and assignments completed should be added to demonstrate the student's work.`
+}
+};
+
+const COURSE_WORK_TEMPLATES = {
+  "Content Writing and Blogging": "During the internship, the course work followed the main stages of a content-writing and blogging workflow. The prescribed learning areas included understanding the difference between content writing, blogging, copywriting and journalism; identifying a target audience; selecting a niche and topic; researching information; and checking facts before drafting. I also studied how to prepare clear headlines, introductions, conclusions, article outlines and content in different formats. The student should add the actual topic, audience profile and writing samples completed during the programme.\n\nThe practical writing activities covered tone and voice, grammar, editing and proofreading, search-friendly writing, keyword research, on-page SEO, and the preparation of meta titles and descriptions. The course also introduced the use of suitable images and visual content, basic WordPress blogging, reader experience and the preparation of a content calendar. Where assigned, I prepared or reviewed sample articles, blog structures, headlines, keyword lists, metadata and publishing layouts. The actual drafts, blog links, screenshots and worksheets should be identified here.\n\nFurther learning activities addressed product reviews and comparisons, storytelling, writing for social media and blogs, email newsletters, audience building, content promotion and distribution. The programme also introduced AI tools and prompt writing for content tasks, while emphasizing the need to verify generated information, preserve an original voice and review the final draft. Topics such as plagiarism, copyright, ethical writing, content repurposing, blog analytics, monetisation models and freelance portfolio development were also covered.\n\nThe course instructions used a video-based and practical approach. For the assigned topics, the required work included watching a relevant tutorial or training video, preparing the written response, completing the practical writing or publishing task, and retaining evidence such as the video reference, draft, published link, screenshot or file. The final learning activity included bringing the work together as a blog-launch or content portfolio exercise. This section should be edited to list only the videos watched, articles written, tools used and practical outputs actually completed by the student.",
+  "Digital Marketing and Social Media": "During the internship, the course work introduced the main concepts and practical uses of digital marketing. The learning topics included the meaning and importance of digital marketing, the differences between traditional and digital channels, search engine optimization, social media marketing and the identification of a target audience through demographic, geographic, psychographic and behavioural factors. I also studied content marketing, hashtags, influencer marketing, email marketing, websites and landing pages, and the role of analytics in understanding audience response.\n\nThe practical assignments translated these concepts into sample marketing material. They included designing an admission advertisement poster in Canva; setting up a sample Instagram Business Profile; preparing a seven-day social media content calendar; writing a promotional Facebook post; developing a short promotional video; finding relevant keywords; and designing a social media advertisement creative. Other tasks involved planning a YouTube channel, preparing a digital marketing strategy for a selected business, and writing a WhatsApp promotional message suitable for an opted-in audience.\n\nThe later practical activities covered campaign planning, Instagram Reels, Canva poster design, keyword research, introductory Meta Ads campaign setup, YouTube channel customization, and the analysis of a promotional advertisement. The assignments also required attention to campaign objectives, audience selection, content, budget, calls to action and performance measures. Any advertising task involving a live account, publication or expenditure must only be carried out with the required permission; a draft or demonstration should be described as such and not as a live campaign.\n\nThe course followed a video-based and practical format. For each assigned activity, the learning process involved watching the relevant tutorial or training video, preparing the written response, completing the practical output and keeping evidence such as screenshots, design files, video links or worksheets. The student should replace general descriptions with the actual platforms, sample business, designs, content calendar, campaign draft and promotional material personally prepared during the internship.",
+  "Smart Accounting with Advance Excel & GST": "During the internship, the course work introduced the basic accounting cycle and the importance of maintaining accurate business records. The prescribed activities covered types of accounts and the traditional rules of debit and credit, journal entries, ledger posting and preparation of a trial balance. The learning sequence also included cash books and bank books, bank reconciliation, purchase and sales records, inventory information, accounts receivable and payable, depreciation and fixed assets, and the preparation of basic financial statements. The student should identify the fictional business data and accounting exercises actually used.\n\nThe GST learning area introduced the broad purpose of GST in India, taxpayer and registration concepts, invoice details, debit and credit notes, HSN/SAC basics, tax calculations, input tax credit, returns and reconciliation. The activities used sample information to understand how tax-related details may be presented in accounting records. Any calculation or return-related exercise should be described as a learning exercise unless an actual filing was authorized and completed under appropriate supervision. No professional tax filing or certification should be claimed merely because the topic was studied.\n\nThe Advanced Excel component covered spreadsheet layout and data management, formulas and functions, lookup and conditional functions, sorting, filtering and data validation. The course also introduced Pivot Tables, Pivot Charts, conditional formatting, dashboards, reporting and basic automation. Where assigned, I worked with structured worksheets, sample transactions, formula-based calculations, summary tables and visual reports. The student should insert the actual workbook names, formulas, sample outputs and screenshots that demonstrate the work performed.\n\nThe course instructions emphasized tutorial-based learning and practical application. For assigned questions, the required evidence included the training-video reference, written explanation, completed practical workbook or output, and supporting screenshots or files. The final activity brought together accounting records, spreadsheet tools and business reporting in a capstone exercise. This section should be personalized with the actual exercises completed, the software used and the checks performed to verify the accuracy of formulas and figures.",
+  "Smart Online Career: Learn Project Management from Scratch with AI": "During the internship, the course work introduced project management as a structured process for taking an activity from initiation through planning, execution, monitoring and closure. The learning topics covered project goals and SMART objectives, project scope and deliverables, stakeholder identification and the preparation of a project charter. I also studied how a broad project can be divided into a Work Breakdown Structure, how task dependencies affect sequencing, and how schedules and Gantt charts can be used to plan work over time.\n\nThe planning activities included introductory budget and cost estimation, resource management, risk identification and communication management. The course also covered team roles and responsibilities, Agile project management, the Scrum framework and the Kanban method. Practical work was designed to help organize tasks, assign responsibilities, identify milestones and review progress using project-management software or a sample online task board. The student should add the actual project scenario, charter, task list, schedule, Gantt chart, board or other planning output prepared.\n\nThe AI-related learning area introduced the use of AI in project management and the preparation of effective prompts. The assigned activities explored how AI-assisted tools can help organize project ideas, prepare an initial plan, summarize information or draft status reports. The work also covered monitoring project status, managing delays and change requests, quality management, problem solving and decision making, and preparing meeting minutes. AI-generated material should be checked for accuracy, relevance and privacy before it is used.\n\nThe later course topics included project closure, lessons learned, career skills, portfolio preparation and an end-to-end capstone project. The prescribed video-based practical method required watching relevant training material, preparing written answers, completing the project-management activity and retaining evidence such as screenshots, files, links, dashboards or meeting notes. The student should describe the actual project, tools, prompts, progress records and capstone outputs completed during the 120-hour internship.",
+  "Teacher Training": "During the internship, the course work introduced the role and professional responsibilities of a teacher and the importance of understanding learners' abilities, prior knowledge, interests and learning needs. The learning topics included defining learning objectives and outcomes, preparing lesson plans, selecting teaching methods and pedagogical approaches, and organizing classroom activities. The student should add the subject, class level, lesson topic and lesson plan actually prepared during the programme.\n\nThe practical learning areas covered classroom management, teacher communication, questioning techniques, inclusive education and differentiated instruction. I also studied the selection and preparation of teaching-learning materials, digital tools for teaching and the use of AI tools for educational tasks. The course introduced prompt writing for teaching, the preparation of learning resources and the need to review any AI-generated material for accuracy, suitability, age appropriateness and bias. Actual worksheets, slides, teaching aids or prompts should be identified as evidence where they were prepared.\n\nThe assessment-related topics included assessment for learning, rubrics and assessment criteria, constructive feedback and ways to support student motivation. The course also addressed challenging classroom situations, child safeguarding, safe learning environments, and parent and community engagement. Further topics included teaching practice and microteaching, reflective teaching, classroom action research, curriculum mapping, annual planning, teaching reading, writing and numeracy, project-based and experiential learning, and online or blended teaching.\n\nThe prescribed practical work included viewing relevant teacher-training videos, preparing written responses and completing teaching-related activities. Depending on the assigned task, evidence could include a lesson plan, learner profile, worksheet, teaching aid, assessment rubric, microteaching demonstration, reflection note or teaching portfolio. The course concluded with a complete teaching-demonstration portfolio. This section should be edited to describe the actual activities, demonstrations, materials and feedback received by the student."
+};
+Object.entries(COURSE_WORK_TEMPLATES).forEach(([course, work]) => { if (TEMPLATES[course]) TEMPLATES[course].work = work; });
+const KSA={
+'Content Writing and Blogging':['audience analysis, topic research, article structure, headlines, editing, proofreading and basic SEO','research, outlining, drafting, editing, proofreading and organising content','originality, accuracy, ethical writing and meeting deadlines'],
+'Digital Marketing and Social Media':['digital channels, target audiences, social media planning, content calendars, SEO and basic measures such as reach and engagement','planning posts, designing simple creatives, writing captions and promotional messages, and reading basic performance numbers','honest communication, brand responsibility, consistency and respect for the audience'],
+'Smart Accounting with Advance Excel & GST':['journal entries, ledgers, trial balance, basic financial statements, introductory GST concepts and Excel formulas','recording transactions, using Excel formulas and functions, organising data and checking calculations','accuracy, honesty with figures, confidentiality of records and attention to detail'],
+'Smart Online Career: Learn Project Management from Scratch with AI':['project objectives, scope, work breakdown, schedules, risks, stakeholders and Agile methods','task planning, scheduling, risk identification, status reporting and responsible use of AI tools','planning, accountability, teamwork, clear communication and verifying information before relying on it'],
+'Teacher Training':['lesson planning, teaching methods, classroom management, assessment and learner needs','planning a lesson, communicating clearly, questioning, giving feedback and preparing teaching material','patience, respect for learners, inclusiveness and professional responsibility']};
+Object.entries(KSA).forEach(([c,[K,S,A]])=>{Object.assign(TEMPLATES[c],{
+knowledge:`Through the internship in "${c}", I acquired knowledge of ${K}. I learned the basic terms, steps and methods used in this field and how they are applied in practical work.\n\nThis knowledge helped me connect classroom learning with real tasks and gave me a clearer idea of how the subject is used in professional settings.`,
+skills:`The internship helped me develop practical skills such as ${S}. I practised these skills through assigned tasks and activities, and improved gradually with feedback and repetition.\n\nI also strengthened general skills such as time management, written communication, use of digital tools and the ability to follow instructions carefully.`,
+attitude:`The internship taught me the importance of ${A}. Working in an online environment required self-discipline, regular attendance and respect for deadlines.\n\nI learned to accept feedback positively, communicate politely with mentors and treat my work with honesty and responsibility, which are essential professional values.`})});
+
+const FEEDBACK_QUESTIONS = {
+  "Content Writing and Blogging": [
+    "The course improved my ability to identify a target audience, select a suitable blog topic and plan content around reader needs.",
+    "The research, fact-checking, outlining, headline and article-structure activities supported clearer and more organized writing.",
+    "The sessions on grammar, editing, proofreading, tone and different content formats were useful for improving the quality of my drafts.",
+    "The SEO, keyword research, meta information, blog design and content-calendar topics helped me understand how online content is prepared and presented.",
+    "The practical assignments, ethical-writing guidance, AI-tool awareness and portfolio activities were relevant to my learning and future development."
+  ],
+  "Digital Marketing and Social Media": [
+    "The course improved my understanding of digital marketing channels, target audiences, SEO and social media marketing.",
+    "The practical work on content calendars, promotional posts, WhatsApp messages, hashtags and audience-focused communication was useful.",
+    "The Canva poster, social media creative, Instagram profile, Reels and promotional-video activities helped me understand digital content creation.",
+    "The topics on Google Ads, Meta Ads, influencer and email marketing, websites, landing pages and campaign planning broadened my understanding of online promotion.",
+    "The course introduced useful performance measures such as reach, impressions, engagement, CTR, CPC and conversion rate, and was relevant to my professional learning."
+  ],
+  "Smart Accounting with Advance Excel & GST": [
+    "The course improved my understanding of accounting records, journal entries, ledger posting, trial balance and basic financial statements.",
+    "The practice topics on cash and bank books, bank reconciliation, purchases, sales, inventory and receivables/payables were useful.",
+    "The GST lessons helped me understand introductory concepts relating to invoices, tax calculations, input tax credit and reconciliation.",
+    "The Excel activities on formulas, functions, data management, lookup tools, Pivot Tables and dashboards improved my spreadsheet awareness.",
+    "The emphasis on accuracy, checking calculations, organized records and practical workbook preparation was relevant to my learning."
+  ],
+  "Smart Online Career: Learn Project Management from Scratch with AI": [
+    "The course improved my understanding of project objectives, scope, deliverables, stakeholders and project life-cycle stages.",
+    "The practical topics on work breakdown, task dependencies, schedules, Gantt charts, resources and budgets helped me understand project planning.",
+    "The learning activities on risk management, communication, team roles, Agile, Scrum and Kanban broadened my awareness of project coordination.",
+    "The AI prompts, AI-assisted planning, status reporting, change management and quality topics introduced useful digital workflows and the need to verify outputs.",
+    "The capstone, project closure, meeting records and lessons-learned activities were relevant to my professional and career development."
+  ],
+  "Teacher Training": [
+    "The course improved my understanding of a teacher's professional role, learner needs, learning objectives and lesson planning.",
+    "The teaching methods, classroom management, communication, questioning and inclusive-education topics were useful for understanding effective teaching.",
+    "The learning materials, digital tools and AI-assisted teaching activities helped me consider how resources can support a lesson.",
+    "The topics on assessment, rubrics, constructive feedback, learner motivation, safeguarding and classroom situations broadened my understanding of learner support.",
+    "The practical focus on microteaching, reflection, curriculum planning and a teaching portfolio was relevant to my development."
+  ]
+};
+const DEFAULT_FEEDBACK_COMMENTS = {
+  "Content Writing and Blogging": "I found the Content Writing and Blogging programme useful for understanding how digital content is planned, researched, written, edited and prepared for readers. The course topics covered audience selection, topic research, article structure, writing style, proofreading, SEO, keyword use, blog presentation and content planning. The practical activities also introduced ethical writing, copyright awareness, responsible use of AI tools and the preparation of a writing portfolio.\n\nThe learning material provided a helpful foundation for improving written communication and organizing ideas. More guided review of original articles, blog layouts and publishing work, along with individual feedback on drafts, would make the practical learning experience even stronger.",
+  "Digital Marketing and Social Media": "The Digital Marketing and Social Media programme provided a useful introduction to online marketing channels, audience selection, SEO, social media communication and campaign planning. The practical topics included Canva designs, social media profiles, content calendars, promotional messages, short videos, keyword research, YouTube planning, advertising concepts and basic analytics. These activities helped connect marketing concepts with examples of actual digital content.\n\nThe course material was relevant for understanding how businesses communicate online and review audience response. More supervised campaign exercises, sample analytics demonstrations and feedback on creative work would further strengthen practical learning.",
+  "Smart Accounting with Advance Excel & GST": "The Smart Accounting with Advance Excel and GST programme provided a useful foundation in accounting records, transaction classification, journal and ledger work, trial balance, basic financial statements and introductory GST concepts. The Excel topics covered structured data entry, formulas, functions, data checking, summary tools and dashboard-style reporting. The combination helped demonstrate how organized records and spreadsheet tools can support routine accounting activities.\n\nThe practical worksheets and examples were useful for understanding the importance of accuracy and verification. More guided exercises using complete sample business records, Excel workbooks and annotated GST examples would further improve confidence and practical understanding.",
+  "Smart Online Career: Learn Project Management from Scratch with AI": "The Smart Online Career: Learn Project Management from Scratch with AI programme provided a structured introduction to project goals, scope, stakeholders, task planning, schedules, resources, risks, communication and progress monitoring. The learning material also introduced Agile methods, project-management tools and the use of AI prompts for planning and documentation. The focus on checking AI-generated information was an important part of responsible digital work.\n\nThe course was relevant for developing organized thinking and awareness of project coordination. A guided end-to-end project with a task board, Gantt chart, progress report and closure review would provide additional practical value.",
+  "Teacher Training": "The Teacher Training programme provided a useful introduction to the responsibilities of a teacher, learner needs, learning objectives, lesson planning, teaching methods, communication and classroom organization. The learning material also covered inclusive teaching, teaching-learning materials, digital and AI tools, assessment, feedback, learner motivation, safeguarding and reflective practice. These topics helped present teaching as a planned and learner-focused activity.\n\nThe course was relevant for understanding the preparation and reflection involved in teaching. More supervised microteaching, lesson-plan reviews, worksheet preparation and structured mentor feedback would further strengthen practical confidence."
+};
+
+const $=id=>document.getElementById(id);
+let uploads={mainReport:[],consent:[],acceptance:[],completion:[],mentorCertificate:[],attendance:[],logbook:[],evidence:[],externalFeedback:[]};
+let previewUrl=null,lastPdfBlob=null,toastTimer=null;
+let courseDrafts={},feedbackDrafts={};
+
+function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2800)}
+function setStatus(message){$('status').textContent=message}
+function setSavedState(){}
+function currentCourse(){return $('course').value}
+function collectCourseFields(){const out={};document.querySelectorAll('[data-course-field]').forEach(el=>out[el.id]=el.value);return out}
+function storeCurrentCourse(){if(!currentCourse())return;courseDrafts[currentCourse()]=collectCourseFields()}
+function saveDraft(){}
+function restoreDraft(){return null}
+function applyCourseTemplate(course,force=false){
+ const template=TEMPLATES[course]||TEMPLATES[COURSE_IDS[0]];
+ const saved=courseDrafts[course];
+ document.querySelectorAll('[data-course-field]').forEach(el=>{
+  const templateKey=el.id==='workDone'?'work':el.id;
+  const savedValue=saved&&saved[el.id]!==undefined?String(saved[el.id]):'';
+  if(savedValue.trim())el.value=savedValue;
+  else if(force||!el.value.trim()||!template[templateKey])el.value=template[templateKey]||'';
+ });
+ $('courseNameBanner').textContent=course;
+ $('courseDescription').textContent=COURSE_DESCRIPTIONS[course]||'';
+ renderFeedback();
+ saveDraft();
+}
+function renderFeedback(){}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const DEFAULT_PREFACE = "I, {{studentName}}, a student of {{stream}} at Marwari College, Kishanganj, under Purnea University, have prepared this Internship Project Report as an academic record of the 120-hour internship programme undertaken with SELFCODE ACADEMY PRIVATE LIMITED in the course area of {{course}}. The report has been arranged to present the preliminary documents, an overview of the internship, its objectives, the course-related activities, learning outcomes, challenges, suggestions, conclusion and supporting annexures.\n\nThe purpose of this report is to provide a clear and organized account of the learning areas and practical assignments associated with the selected course. The descriptions should be reviewed and personalized so that they accurately reflect the student's own participation, tasks completed and evidence available. Company-issued records, including the attendance sheet and Daily Work Report / Log Book, are placed with the relevant supporting documents.\n\nI hope this report presents the internship experience in a structured manner and records the knowledge, skills and practical exposure gained during the programme.";
+// Restore browser-local draft before assigning course templates.
+const restored=restoreDraft();
+if(!restored){$('session').value='2024-28';$('year').value='2026';$('semester').value='5th Semester';$('stream').value='Bachelor of Arts';$('place').value='Kishanganj';}
+function refreshPreface(){const p=$('preface');if(!p.dataset.edited)p.value=resolveStudentTokens(DEFAULT_PREFACE,getStudent());}
+$('preface').addEventListener('input',()=>{$('preface').dataset.edited=1});
+['studentName','stream','course'].forEach(id=>['input','change'].forEach(ev=>$(id).addEventListener(ev,refreshPreface)));
+refreshPreface();
+applyCourseTemplate(currentCourse(),false);
+// If the user changes course, retain their edits separately for each of the five courses.
+$('course').addEventListener('change',()=>{applyCourseTemplate(currentCourse(),true);lastPdfBlob=null;setStatus('Course template updated. Review the generated sections.');});
+document.querySelectorAll('[data-save]').forEach(el=>{el.addEventListener('input',()=>{saveDraft();lastPdfBlob=null;});el.addEventListener('change',()=>{saveDraft();lastPdfBlob=null;});});
+document.querySelectorAll('[data-course-field]').forEach(el=>{el.addEventListener('input',()=>{storeCurrentCourse();saveDraft();lastPdfBlob=null;});});
+
+function formatFileList(key,files){const node=$('files-'+key);if(!node)return;const names=files.map(f=>f.name);node.textContent=names.length?names.join(' · '):'No file selected - can be skipped';node.classList.toggle('has',names.length>0);}
+document.querySelectorAll('[data-upload]').forEach(input=>input.addEventListener('change',()=>{
+ const key=input.dataset.upload;uploads[key]=Array.from(input.files||[]);formatFileList(key,uploads[key]);lastPdfBlob=null;saveDraft();
+}));
+function dataURLFromFile(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error||new Error('Could not read image.'));reader.readAsDataURL(file);});}
+function imageFileToPng(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{try{let w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;const k=Math.min(1,2200/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);resolve(canvas.toDataURL('image/jpeg',.88));}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Unsupported image file: '+file.name))};img.src=url;});}
+// Fixed logo assets: place logo-purnea.png and logo-marwari.png in the same folder as this HTML.
+async function loadFixedLogo(filename){
+ try{
+  const response=await fetch(new URL(filename,document.baseURI),{cache:'force-cache'});
+  if(!response.ok)return null;
+  const blob=await response.blob();
+  return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);});
+ }catch(error){return null;}
+}
+async function loadStaticCollegeLogos(){
+ const [university,college]=await Promise.all([loadFixedLogo('logo-purnea.png'),loadFixedLogo('logo-marwari.png')]);
+ window.__vaidLogoUniversity=university;
+ window.__vaidLogoCollege=college;
+}
+
+function dateText(v){if(!v)return'________________';const [y,m,d]=v.split('-');return `${d}/${m}/${y}`}
+function getStudent(){return {
+ name:$('studentName').value.trim()||'________________',stream:$('stream').value,major:$('major').value.trim()||'________________',minor:$('minor').value.trim()||'________________',department:$('department').value.trim()||'________________',registration:$('registration').value.trim()||'________________',roll:$('roll').value.trim()||'________________',mentor:$('mentor').value.trim()||'________________',semester:$('semester').value,session:$('session').value.trim()||'2024-28',year:$('year').value||'2026',place:$('place').value.trim()||'Kishanganj',course:currentCourse(),offerRef:$('offerRef').value.trim()||'Not provided',start:dateText($('startDate').value),end:dateText($('endDate').value),mode:$('mode').value
+}}
+function getText(id){return $(id).value.trim()}
+function resolveStudentTokens(text, student=getStudent()){
+ const values={
+  studentName:student.name,studentNameUpper:String(student.name||'').toUpperCase(),
+  course:student.course,stream:student.stream,major:student.major,minor:student.minor,
+  session:student.session,year:String(student.year),semester:student.semester,
+  organization:ORG,supervisor:SUPERVISOR,mentor:student.mentor
+ };
+ return String(text||'').replace(/\{\{([a-zA-Z]+)\}\}/g,(match,key)=>values[key]??match);
+}
+function textParagraphs(text){return String(text||'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean)}
+
+// PDF layout uses jsPDF text/vector commands. Report text remains searchable and selectable.
+const PAGE={w:210,h:297,left:20,right:190,top:38,bottom:276};
+const C={ink:[43,27,14],mute:[122,106,88],brown:[58,31,10],amber:[184,110,0],gold:[232,169,32],line:[230,220,203],soft:[241,232,216],cream:[244,239,230],white:[255,255,255],faint:[250,247,241]};
+function drawLogoPlaceholder(doc,x,y,size,label,logoData){
+ if(logoData){try{
+  const prop=doc.getImageProperties(logoData),scale=Math.min(size/prop.width,size/prop.height);
+  const w=prop.width*scale,h=prop.height*scale,fmt=String(logoData).startsWith('data:image/jpeg')?'JPEG':'PNG';
+  doc.addImage(logoData,fmt,x+(size-w)/2,y+(size-h)/2,w,h,undefined,'FAST');return;
+ }catch(e){}}
+ doc.setFillColor(...C.soft);doc.setDrawColor(...C.line);doc.circle(x+size/2,y+size/2,size/2,'FD');doc.setTextColor(...C.amber);doc.setFont('times','bold');doc.setFontSize(Math.max(8,size*.72));doc.text(label, x+size/2, y+size*.64, {align:'center'});
+}
+function drawHeader(doc,section='INTERNSHIP PROJECT REPORT'){
+ const u=window.__vaidLogoUniversity||null,c=window.__vaidLogoCollege||null;
+ drawLogoPlaceholder(doc,17,8,15,'PU',u);
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(12);doc.text('PURNEA UNIVERSITY, PURNIA', 105, 13, {align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('MARWARI COLLEGE, KISHANGANJ', 105, 20, {align:'center'});
+ doc.setFont('helvetica','normal');doc.setTextColor(...C.mute);doc.setFontSize(6.8);doc.text('(A Constituent Unit of Purnea University)', 105, 25, {align:'center'});
+ doc.setDrawColor(...C.gold);doc.setLineWidth(.8);doc.line(17,29,193,29);doc.setDrawColor(...C.line);doc.setLineWidth(.25);doc.line(17,30.5,193,30.5);
+ 
+}
+function drawFooter(doc){}
+function addBasePage(doc,section){doc.addPage();drawHeader(doc,section);drawFooter(doc);return 1}
+function addFirstPage(doc){doc.setFillColor(255,253,248);doc.rect(0,0,210,297,'F');}
+function setBodyFont(doc,size=10.5,bold=false){doc.setFont('times',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...C.ink)}
+function addWrapped(doc,text,x,y,width,{size=10.5,lineHeight=5.3,bold=false,align='justify',color=C.ink}={}){
+ doc.setFont('times',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...color);
+ const paras=textParagraphs(text);let yy=y;
+ for(const para of paras){const lines=doc.splitTextToSize(para,width);for(const line of lines){if(yy>PAGE.bottom){addBasePage(doc,'CONTINUED');yy=44;doc.setFont('times',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...color);}const last=line===lines[lines.length-1];doc.text(line,x,yy,last||align!=='justify'?{align:align==='justify'?'left':align}:{align:'justify',maxWidth:width});yy+=lineHeight;}yy+=lineHeight*.75;}
+ return yy;
+}
+function addPageTitle(doc,kicker,title,subtitle=''){
+ 
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(22);const titleLines=doc.splitTextToSize(title,170);doc.text(titleLines,20,50);let y=50+(titleLines.length-1)*8+7;
+ doc.setDrawColor(...C.gold);doc.setLineWidth(1.1);doc.line(20,y,74,y);y+=8;
+ if(subtitle){doc.setFont('times','italic');doc.setFontSize(9);doc.setTextColor(...C.mute);const ls=doc.splitTextToSize(subtitle,168);doc.text(ls,20,y);y+=ls.length*4.5+5;}
+ return y;
+}
+function addContentPage(doc,kicker,title,content,subtitle=''){
+ addBasePage(doc,title.toUpperCase());const before=doc.getNumberOfPages();let y=addPageTitle(doc,kicker,title,subtitle);
+ y=addWrapped(doc,content,20,y,170,{size:10.5,lineHeight:5.35});
+ return {start:before,end:doc.getNumberOfPages()};
+}
+function addSectionPages(doc,kicker,title,content,subtitle=''){
+ addBasePage(doc,title.toUpperCase());const start=doc.getNumberOfPages();
+ let y=addPageTitle(doc,kicker,title,subtitle);
+ const paras=textParagraphs(content);doc.setFont('times','normal');doc.setFontSize(10.5);doc.setTextColor(...C.ink);
+ for(const para of paras){const lines=doc.splitTextToSize(para,170);for(const line of lines){if(y>PAGE.bottom){addBasePage(doc,title+' - CONTINUED');doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(17);doc.text(title+' (Continued)',20,50);doc.setDrawColor(...C.gold);doc.line(20,55,74,55);y=66;doc.setFont('times','normal');doc.setFontSize(10.5);doc.setTextColor(...C.ink);}doc.text(line,20,y);y+=5.4;}y+=4;}
+ return {start,end:doc.getNumberOfPages()};
+}
+function addInfoTable(doc,rows,x=20,y=75,width=170){
+ const labelW=54;rows.forEach(([label,value])=>{
+  doc.setFont('times','bold');doc.setFontSize(9.2);const ll=doc.splitTextToSize(String(label),labelW-5);
+  doc.setFont('times','normal');const vv=doc.splitTextToSize(String(value),width-labelW-8);
+  const h=Math.max(ll.length,vv.length)*4.6+5;
+  if(y+h>PAGE.bottom){addBasePage(doc,'ORGANIZATION PROFILE - CONTINUED');y=44;}
+  doc.setFillColor(...C.faint);doc.rect(x,y-3,width,h,'F');doc.setDrawColor(...C.line);doc.rect(x,y-3,width,h,'S');
+  doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(9.2);doc.text(ll,x+3,y+1);
+  doc.setTextColor(...C.ink);doc.setFont('times','normal');doc.text(vv,x+labelW+3,y+1);
+  y+=h;
+ });return y;
+}
+function fitVal(doc,val,w,max,min){let z=max;doc.setFont('times','bold');while(z>min){doc.setFontSize(z);if(doc.getTextWidth(val)<=w)return{sz:z,lines:[val]};z-=.5}doc.setFontSize(min);return{sz:min,lines:doc.splitTextToSize(val,w).slice(0,2)}}
+function addCover(doc,s){
+ addFirstPage(doc);doc.setDrawColor(...C.gold);doc.setLineWidth(1.1);doc.rect(9,9,192,279,'S');doc.setDrawColor(...C.line);doc.setLineWidth(.5);doc.rect(13,13,184,263,'S');
+ drawLogoPlaceholder(doc,28,20,24,'PU',window.__vaidLogoUniversity||null);drawLogoPlaceholder(doc,158,20,24,'MC',window.__vaidLogoCollege||null);
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(13);doc.text('PURNEA UNIVERSITY, PURNIA',105,28,{align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('MARWARI COLLEGE, KISHANGANJ',105,35,{align:'center'});
+ doc.setFont('helvetica','normal');doc.setTextColor(...C.mute);doc.setFontSize(7);doc.text('(A Constituent Unit of Purnea University)',105,41,{align:'center'});
+ doc.setDrawColor(...C.gold);doc.setLineWidth(1.2);doc.line(35,52,175,52);
+ doc.setFillColor(...C.soft);doc.roundedRect(55,58,100,9,4,4,'F');doc.setTextColor(...C.amber);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text('INTERNSHIP PROJECT REPORT',105,64,{align:'center',charSpace:1});
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(27);doc.text('INTERNSHIP REPORT',105,84,{align:'center'});
+ doc.setDrawColor(...C.gold);doc.setLineWidth(1);doc.line(67,90,143,90);
+ doc.setFont('times','normal');doc.setFontSize(10.5);doc.setTextColor(...C.mute);doc.text('Submitted in partial fulfilment of the academic internship requirement',105,99,{align:'center'});
+ doc.setFont('times','bold');doc.setFontSize(17);doc.setTextColor(...C.brown);doc.text('DEGREE OF '+s.stream.toUpperCase(),105,110,{align:'center'});
+ doc.setFontSize(11);doc.text('Major: '+s.major+'   |   Minor: '+s.minor,105,118,{align:'center'});
+ doc.setFillColor(250,226,150);doc.setDrawColor(...C.gold);doc.setLineWidth(.6);doc.roundedRect(32,123,146,12,3,3,'FD');
+ const d=fitVal(doc,'DEPARTMENT OF '+String(s.department).toUpperCase(),136,15,9);doc.setFont('times','bold');doc.setFontSize(d.sz);doc.setTextColor(...C.brown);doc.text(d.lines[0],105,131,{align:'center'});
+ doc.setFont('times','bold');doc.setFontSize(12);doc.text('PURNEA UNIVERSITY, PURNIA',105,147,{align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Submitted to',105,155,{align:'center'});
+ doc.setFont('times','bold');doc.setFontSize(13);doc.text('MARWARI COLLEGE, KISHANGANJ',105,163,{align:'center'});
+ const rows=[['Student Name',s.name],['University Registration No.',s.registration],['College Roll No.',s.roll],['Programme / Semester',s.stream+' / '+s.semester],['Academic Session',s.session],['Academic Year',String(s.year)],['Internship Course',s.course]];
+ let y=171;rows.forEach(([lab,val])=>{doc.setFillColor(253,244,222);doc.setDrawColor(...C.gold);doc.setLineWidth(.3);doc.roundedRect(25,y,160,11.5,2,2,'FD');doc.setFillColor(...C.gold);doc.rect(25,y,2.2,11.5,'F');
+  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...C.brown);doc.text(lab.toUpperCase(),31,y+7);
+  const f=fitVal(doc,String(val),88,13.5,9);doc.setFont('times','bold');doc.setFontSize(f.sz);doc.setTextColor(...C.ink);
+  if(f.lines.length>1)f.lines.forEach((l,k)=>doc.text(l,95,y+5+k*3.8));else doc.text(f.lines[0],95,y+7.3);y+=13;});
+ 
+}
+function addDeclaration(doc,s){
+ addBasePage(doc,'STUDENT DECLARATION');let y=addPageTitle(doc,'PART I - PRELIMINARY PAGES','Student Declaration','Declaration of originality and internship particulars');
+ const t=`I, ${s.name}, a student of ${s.stream} at Marwari College, Kishanganj, under Purnea University, hereby declare that this Internship Project Report is prepared on the basis of the internship undertaken with ${ORG} in the course area of ${s.course}. The internship was completed for a total duration of 120 hours under the guidance of ${SUPERVISOR}.\n\nI declare that the descriptions and reflections included in this report have been prepared by me and are intended to represent my own learning and work. Any documents, photographs, examples or other supporting materials attached to the report are provided for academic documentation. Where information or assistance from another source has been used, it should be acknowledged appropriately.\n\nI further declare that I have reviewed the contents of this report and that I have not knowingly included false information. I understand that the report may be reviewed by the College, University or authorized academic representatives as part of the internship assessment process.`;
+ y=addWrapped(doc,t,20,y,170,{size:10.8,lineHeight:5.6});
+ y=Math.max(y+20,215);doc.setDrawColor(...C.line);doc.line(20,y,82,y);doc.line(128,y,190,y);doc.setFont('times','bold');doc.setFontSize(9);doc.setTextColor(...C.brown);doc.text('Date: __________________', 20, y+7);doc.text('Signature of Student', 190, y+7, {align:'right'});doc.setFont('times','normal');doc.text('Place: '+s.place, 20, y+14);doc.setFont('times','bold');doc.text(s.name, 190, y+14, {align:'right'});
+}
+function addAcknowledgement(doc,s){
+ addBasePage(doc,'ACKNOWLEDGEMENT');let y=addPageTitle(doc,'PART I - PRELIMINARY PAGES','Acknowledgement','Expression of gratitude');
+ const t=`I would like to express my sincere gratitude to all the individuals and institutions who supported me during the completion of my internship and the preparation of this report.\n\nFirst, I am thankful to the management of ${ORG} for providing me with the opportunity to participate in the ${s.course} internship programme. I appreciate the learning support, instructions and exposure provided during the programme.\n\nI extend my respectful thanks to my internship supervisor, ${SUPERVISOR}, for guidance and for introducing the practical aspects of the selected course area. The learning activities helped me connect academic understanding with practical tasks and professional expectations.\n\nI am also grateful to Purnea University and Marwari College, Kishanganj, along with my Department and College Faculty Mentor, ${s.mentor}, for their academic guidance and encouragement. I acknowledge the support of my teachers, family members and friends, whose motivation helped me complete the internship requirements and prepare this report.\n\nFinally, I thank everyone who contributed directly or indirectly to this learning experience.`;
+ y=addWrapped(doc,t,20,y,170,{size:10.7,lineHeight:5.5});
+ y=Math.max(y+18,215);doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text('Date: __________________',20,y);doc.text('Place: '+s.place, 20, y+7);doc.setFont('times','bold');doc.text(s.name, 190, y+7, {align:'right'});doc.setFont('times','normal');doc.text('Student', 190, y+14, {align:'right'});
+}
+function addPartOneIndex(doc){
+ addBasePage(doc,'PART I - PRELIMINARY DOCUMENTS');let y=addPageTitle(doc,'PART I','Preliminary Documents','The following supporting documents are placed after this index page in the same order.');
+ const items=['Copy of Consent Letter','Copy of Acceptance Letter','Internship Completion Certificate','Certificate from College Mentor / Department (Annexure-IV)'];
+ items.forEach((item,i)=>{doc.setFillColor(...C.faint);doc.roundedRect(20,y,170,17,2,2,'F');doc.setFillColor(...C.gold);doc.circle(28,y+8.5,3,'F');doc.setFont('times','bold');doc.setFontSize(10);doc.setTextColor(...C.brown);doc.text(String(i+1).padStart(2,'0'),28,y+10.2,{align:'center'});doc.setFont('times','normal');doc.setFontSize(10.5);doc.text(item,36,y+10);y+=22;});
+ doc.setTextColor(...C.mute);doc.setFont('times','italic');doc.setFontSize(9);doc.text('Documents not available at the time of preparation may be submitted separately as permitted by the College.',20,y+6);
+}
+function addTOC(doc,entries){
+ addBasePage(doc);let y=addPageTitle(doc,'','Index','');
+ const x0=20,x1=190,c1=36,c2=162,top=y-4,n=Math.max(entries.length,1),h=Math.min(8.4,(272-top-9)/n),bottom=top+9+n*h;
+ doc.setFillColor(...C.soft);doc.rect(x0,top,x1-x0,9,'F');doc.setDrawColor(...C.brown);doc.setLineWidth(.35);
+ doc.rect(x0,top,x1-x0,bottom-top,'S');doc.line(c1,top,c1,bottom);doc.line(c2,top,c2,bottom);doc.line(x0,top+9,x1,top+9);
+ doc.setFont('times','bold');doc.setFontSize(9.5);doc.setTextColor(...C.brown);
+ doc.text('S. No.',(x0+c1)/2,top+6,{align:'center'});doc.text('Particulars',(c1+c2)/2,top+6,{align:'center'});doc.text('Page No.',(c2+x1)/2,top+6,{align:'center'});
+ let yy=top+9;entries.forEach((e,i)=>{
+  if(i>0){doc.setDrawColor(...C.line);doc.setLineWidth(.2);doc.line(x0,yy,x1,yy);}
+  const b=yy+h/2+1.3;doc.setFont('times','bold');doc.setFontSize(9);doc.setTextColor(...C.brown);doc.text(String(i+1).padStart(2,'0')+'.',(x0+c1)/2,b,{align:'center'});
+  doc.setFont('times','normal');doc.setFontSize(9.5);doc.setTextColor(...C.ink);doc.text(doc.splitTextToSize(e.label,c2-c1-6)[0],c1+3,b);
+  doc.setFont('times','bold');doc.text(String(e.page),(c2+x1)/2,b,{align:'center'});yy+=h;});
+}
+function addOrgProfile(doc,s){
+ addBasePage(doc,'ORGANIZATION PROFILE');let y=addPageTitle(doc,'PART III - MAIN REPORT','Introduction to the Organization','Brief profile of the internship organization and programme');
+ const intro=`The internship was undertaken with ${ORG}, an organization operating in the education, skill development and training space. The programme was delivered in ${s.mode.toLowerCase()} mode and focused on the course area of ${s.course}. The internship was designed to introduce relevant concepts and practical learning activities under the guidance of ${SUPERVISOR}.`;
+ y=addWrapped(doc,intro,20,y,170,{size:10.3,lineHeight:5.1});y+=4;
+ const rows=[['Organization Name',ORG],['Organization Type','Private Limited Company'],['Corporate Identification Number','U85499UP2026PTC244861'],['Sector','Education, Skill Development and Training'],['Address','L1-201, Shalimar Mannat, Lucknow, Uttar Pradesh, India'],['Internship Mode',s.mode],['Internship Course',s.course],['Offer Letter Reference',s.offerRef],['Internship Period',s.start+' to '+s.end],['Total Internship Duration','120 Hours'],['Internship Supervisor',SUPERVISOR]];
+ y=addInfoTable(doc,rows,20,y+3,170);
+ if(y<260){doc.setFont('times','bold');doc.setFontSize(11);doc.setTextColor(...C.brown);doc.text('Internship Learning Area',20,y+11);doc.setFont('times','normal');doc.setFontSize(9.8);doc.setTextColor(...C.ink);const lines=doc.splitTextToSize(COURSE_DESCRIPTIONS[s.course]||'',170);doc.text(lines,20,y+18);}
+}
+function addMainReportInstruction(doc){
+ addBasePage(doc,'MAIN PROJECT REPORT');let y=addPageTitle(doc,'PART III - MAIN PROJECT REPORT','Main Project Report - Insert After This Page','Separate project report section - to be attached by the student');
+ doc.setFillColor(...C.faint);doc.setDrawColor(...C.line);doc.roundedRect(20,y+6,170,116,5,5,'FD');
+ doc.setTextColor(...C.amber);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('INSERT YOUR MAIN PROJECT REPORT HERE',105,y+25,{align:'center',charSpace:1});
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(19);doc.text('20-40 Pages', 105, y+47, {align:'center'});
+ doc.setDrawColor(...C.gold);doc.setLineWidth(1);doc.line(70,y+55,140,y+55);
+ doc.setTextColor(...C.ink);doc.setFont('times','normal');doc.setFontSize(10.5);const lines=doc.splitTextToSize('The student must prepare the separate Main Project Report and attach it immediately after this page. This section is not uploaded through this website. Keep the report in the prescribed order and make sure its pages are complete before final physical submission.',150);doc.text(lines,105,y+68,{align:'center',lineHeightFactor:1.5});
+ doc.setFont('times','italic');doc.setFontSize(9);doc.setTextColor(...C.mute);doc.text('This page is an insertion guide and does not replace the Main Project Report.',105,y+109,{align:'center'});
+}
+function addPartFourIndex(doc){
+ addBasePage(doc,'PART IV - END ATTACHMENTS');let y=addPageTitle(doc,'PART IV','End Attachments / Annexures','Supporting records are placed after this index page in the following order.');
+ const items=[['Annexure-VII','Attendance Sheet / Log signed by the internship supervisor, showing at least 80% attendance'],['Company Record','Daily Work Report / Log Book provided by the company'],['Evidence','Photographs, G.I. tagged images, dashboards, assignments or meeting screenshots']];
+ items.forEach(([tag,label],i)=>{doc.setFillColor(...C.faint);doc.roundedRect(20,y,170,25,2,2,'F');doc.setTextColor(...C.amber);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(tag.toUpperCase(),25,y+8);doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(10);const ls=doc.splitTextToSize(label,150);doc.text(ls,25,y+16);y+=31;});
+ doc.setFont('times','italic');doc.setFontSize(9);doc.setTextColor(...C.mute);doc.text('The student feedback form generated in this report follows the uploaded supporting records.',20,y+5);
+}
+const FB_RATINGS=['Excellent','Good','Excellent','Good','Excellent'];
+function addFeedbackPage(doc,s){
+ addBasePage(doc);let y=addPageTitle(doc,'','Student Feedback Form','Course-specific student reflection');
+ doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text('Student: '+s.name,20,y);doc.text('Roll No.: '+s.roll,135,y);doc.text('Course: '+s.course,20,y+6);doc.text('Organization: '+ORG,20,y+12);y+=21;
+ doc.setFillColor(...C.soft);doc.rect(20,y-4,170,9,'F');doc.setFont('times','bold');doc.setFontSize(8.5);doc.setTextColor(...C.brown);doc.text('FEEDBACK STATEMENT',24,y+2);doc.text('RATING',186,y+2,{align:'right'});y+=11;
+ (FEEDBACK_QUESTIONS[s.course]||[]).forEach((q,i)=>{const lines=doc.splitTextToSize((i+1)+'. '+q,128);const h=lines.length*4.4+6;doc.setDrawColor(...C.line);doc.roundedRect(20,y-5,170,h,2,2,'S');doc.setFont('times','normal');doc.setFontSize(9);doc.setTextColor(...C.ink);doc.text(lines,24,y);doc.setFont('times','bold');doc.setTextColor(...C.amber);doc.text(FB_RATINGS[i%5],186,y+(lines.length-1)*2.2,{align:'right'});y+=h+3;});
+ [['Overall experience','Excellent'],['Would recommend to other students','Yes']].forEach(([a,b])=>{doc.setFillColor(...C.faint);doc.rect(20,y-4,170,9,'F');doc.setFont('times','bold');doc.setFontSize(9);doc.setTextColor(...C.brown);doc.text(a,24,y+1.5);doc.setTextColor(...C.amber);doc.text(b,186,y+1.5,{align:'right'});y+=11;});
+ y+=3;doc.setFont('times','bold');doc.setFontSize(9.5);doc.setTextColor(...C.brown);doc.text('Detailed Comments',20,y);
+ y=addWrapped(doc,resolveStudentTokens(DEFAULT_FEEDBACK_COMMENTS[s.course]||'',s)+'\n\nStrengths of the programme: structured course content, guided learning, flexible online access and practical activities.\n\nAreas for improvement: more live practice sessions, sample projects and quicker doubt-resolution support.',20,y+6,170,{size:9.2,lineHeight:4.8});
+ if(y>258){addBasePage(doc);y=50;}
+ y=Math.max(y+8,266);doc.setFont('times','normal');doc.setFontSize(9);doc.setTextColor(...C.ink);doc.text('Date: ______________   Place: '+s.place,20,y);doc.text('Signature of Student: ______________________',190,y,{align:'right'});
+}
+function countPdfPages(pdfBytes){return PDFLib.PDFDocument.load(pdfBytes,{ignoreEncryption:true}).then(p=>p.getPageCount())}
+async function countFiles(files){let total=0;for(const f of files){if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){try{total+=await countPdfPages(await f.arrayBuffer())}catch(e){throw new Error('Could not read PDF: '+f.name+'. It may be password-protected or damaged.')}}else total+=1;}return total;}
+function allUploadsReady(){return Promise.all(Object.values(uploads).flat().map(async f=>{if(f.size>35*1024*1024)throw new Error(f.name+' is larger than 35 MB. Please compress it or choose a smaller file.');}));}
+function makeTocEntries(meta,c,ext){
+ const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),p1T=sum(c.p1),main=c.main,p4T=sum(c.p4),sh=p1T,P=n=>n+sh;
+ const E=[{label:'Cover Page',page:1},{label:'Student Declaration',page:2},{label:'Acknowledgement',page:3}];
+ let pg=4;[['consent','Consent Letter'],['acceptance','Acceptance Letter'],['completion','Internship Completion Certificate'],['mentorCertificate','College Mentor Certificate (Annexure-IV)']].forEach(([k,l])=>{if(c.p1[k]>0){E.push({label:l,page:pg});pg+=c.p1[k];}});
+ E.push({label:'Index',page:P(meta.toc)},{label:'Preface',page:P(meta.preface)},{label:'Executive Summary',page:P(meta.summary)},{label:'About the Organization',page:P(meta.org)});
+ [['objectives','Objectives of Internship'],['workDone','Planning and Execution (Work Done)'],['learning','Learning Outcomes'],['knowledge','Knowledge Acquired'],['skills','Skills Learned'],['attitude','Attitude and Professional Values'],['problems','Challenges Faced'],['suggestions','Suggestions'],['conclusion','Conclusion']].forEach(([k,l])=>E.push({label:l,page:P(meta[k].start)}));
+ let a=P(meta.conclusion.end)+1;
+ if(main>0){E.push({label:'Main Project Report',page:a});a+=main;}
+ [['attendance','Attendance Sheet (Annexure-VII)'],['logbook','Daily Work Report / Log Book'],['evidence','GI-Tagged Photographs / Evidence']].forEach(([k,l])=>{if(c.p4[k]>0){E.push({label:l,page:a});a+=c.p4[k];}});
+ E.push({label:'Student Feedback Form',page:meta.feedback+sh+main+p4T});
+ if(ext>0)E.push({label:'External Student Feedback Form',page:meta.basePages+sh+main+p4T+1});
+ return E;
+}
+function createReportBase(s,tocEntries){
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+ addCover(doc,s);addDeclaration(doc,s);addAcknowledgement(doc,s);
+ const meta={};addTOC(doc,tocEntries);meta.toc=doc.getNumberOfPages();
+ meta.preface=addContentPage(doc,'','Preface',resolveStudentTokens(getText('preface')||DEFAULT_PREFACE,s),'A brief note introducing the internship report').start;
+ meta.summary=addContentPage(doc,'','Executive Summary',getText('summary'),'A concise overview of the internship and its learning outcomes').start;
+ meta.org=doc.getNumberOfPages()+1;addOrgProfile(doc,s);
+ [['objectives','Objectives of Internship','Purpose and intended learning outcomes'],['workDone','Planning and Execution (Work Done)','Practical activities and learning tasks undertaken'],['learning','Learning Outcomes','Overview of what the internship taught'],['knowledge','Knowledge Acquired','Theoretical and conceptual knowledge gained'],['skills','Skills Learned','Practical and professional skills developed'],['attitude','Attitude and Professional Values','Workplace conduct and professional values'],['problems','Challenges Faced','Challenges encountered and responses adopted'],['suggestions','Suggestions','Recommendations for improving the internship experience'],['conclusion','Conclusion','Overall reflection on the internship']].forEach(([k,t,sub])=>{meta[k]=addSectionPages(doc,'',t,getText(k),sub);});
+ meta.feedback=doc.getNumberOfPages()+1;addFeedbackPage(doc,s);meta.basePages=doc.getNumberOfPages();
+ return {doc,meta};
+}
+function groupPageCount(counts,keys){return keys.reduce((sum,k)=>sum+(counts[k]||0),0)}
+async function appendFileGroup(finalDoc,files,StandardFonts){
+ for(const file of files){
+  if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){
+   let src;try{src=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});}catch(e){throw new Error('Unable to open '+file.name+'. Check whether the PDF is damaged or password-protected.');}
+   const copied=await finalDoc.copyPages(src,src.getPageIndices());copied.forEach(p=>finalDoc.addPage(p));
+  }else{
+   const bytes=await file.arrayBuffer();let image;
+   try{const data=await imageFileToPng(file);const b=await (await fetch(data)).arrayBuffer();image=await finalDoc.embedJpg(b);}catch(e){throw new Error('Could not place image '+file.name+'. Please use JPG or PNG.');}
+   const page=finalDoc.addPage([595.28,841.89]);const font=await finalDoc.embedFont(StandardFonts.Helvetica);const bold=await finalDoc.embedFont(StandardFonts.HelveticaBold);
+   const maxW=505,maxH=690,scale=Math.min(maxW/image.width,maxH/image.height,1.5);const w=image.width*scale,h=image.height*scale;
+   page.drawImage(image,{x:(595.28-w)/2,y:55+(maxH-h)/2,width:w,height:h});
+  }
+ }
+}
+async function prepareCounts(){
+ await allUploadsReady();const p1={},p4={};
+ for(const k of ['consent','acceptance','completion','mentorCertificate'])p1[k]=await countFiles(uploads[k]);
+ for(const k of ['attendance','logbook','evidence'])p4[k]=await countFiles(uploads[k]);
+ return {p1,p4,main:await countFiles(uploads.mainReport),ext:await countFiles(uploads.externalFeedback)};
+}
+async function buildFinalPdf(){
+ if(!$('studentName').value.trim())throw new Error('Please enter the student name before generating the report.');
+ if(!window.jspdf||!window.PDFLib)throw new Error('PDF libraries could not be loaded. Check your internet connection and reload the page.');
+ setStatus('Checking uploaded documents...');const counts=await prepareCounts();await loadStaticCollegeLogos();const s=getStudent();
+ const first=createReportBase(s,[]);const toc=makeTocEntries(first.meta,counts,counts.ext);const second=createReportBase(s,toc);
+ setStatus('Building the report and merging attachments...');
+ const baseDoc=await PDFLib.PDFDocument.load(second.doc.output('arraybuffer'));const finalDoc=await PDFLib.PDFDocument.create();const st=PDFLib.StandardFonts;
+ const after=second.meta.conclusion.end-1,last=baseDoc.getPageCount()-1;
+ const g1=[uploads.consent,uploads.acceptance,uploads.completion,uploads.mentorCertificate],g2=[uploads.mainReport,uploads.attendance,uploads.logbook,uploads.evidence];
+ for(let i=0;i<baseDoc.getPageCount();i++){
+  const [cp]=await finalDoc.copyPages(baseDoc,[i]);finalDoc.addPage(cp);
+  if(i===2)for(const g of g1)await appendFileGroup(finalDoc,g,st);
+  if(i===after)for(const g of g2)await appendFileGroup(finalDoc,g,st);
+  if(i===last)await appendFileGroup(finalDoc,uploads.externalFeedback,st);
+ }
+ const font=await finalDoc.embedFont(st.Helvetica);
+ finalDoc.getPages().forEach((p,i)=>{if(i===0)return;const {width}=p.getSize(),t=String(i+1);
+  p.drawRectangle({x:width/2-20,y:5,width:40,height:15,color:PDFLib.rgb(1,1,1)});
+  p.drawText(t,{x:width/2-font.widthOfTextAtSize(t,9)/2,y:9,size:9,font,color:PDFLib.rgb(.2,.2,.2)});});
+ return new Blob([await finalDoc.save({useObjectStreams:true})],{type:'application/pdf'});
+}
+function setBusy(busy){$('previewBtn').disabled=busy;$('downloadBtn').disabled=busy;$('previewBtn').textContent=busy?'Preparing...':'◉ Preview PDF';$('downloadBtn').textContent=busy?'Preparing...':'↓ Download Final PDF';}
+async function getFinalBlob(){setBusy(true);try{const blob=await buildFinalPdf();lastPdfBlob=blob;return blob;}finally{setBusy(false);}}
+function replacePreview(blob){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(blob);$('previewFrame').src=previewUrl;$('previewOpen').href=previewUrl;$('previewWrap').classList.add('show');$('previewWrap').scrollIntoView({behavior:'smooth',block:'start'});$('previewDownload').onclick=e=>{e.preventDefault();downloadBlob(blob);};}
+function downloadBlob(blob){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;const name=($('studentName').value.trim()||'Student').replace(/[^a-z0-9_-]+/gi,'_');a.download='VAID_Internship_Report_'+name+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+$('previewBtn').addEventListener('click',async()=>{try{setStatus('Preparing PDF preview...');const blob=await getFinalBlob();replacePreview(blob);setStatus('PDF preview is ready. Text in generated pages is selectable.');}catch(e){setStatus(e.message);showToast(e.message);}});
+$('downloadBtn').addEventListener('click',async()=>{try{setStatus('Preparing final PDF...');const blob=await getFinalBlob();downloadBlob(blob);setStatus('Your final PDF has been generated and downloaded.');showToast('Final report PDF is ready.');}catch(e){setStatus(e.message);showToast(e.message);}});
+
+// Update the feedback template when switching course and keep draft data local to this browser.
+setSavedState('Saved on this device');
+setTimeout(()=>{$('splash').classList.add('out');$('app').classList.add('reveal');},3000);
+window.addEventListener('beforeunload',()=>{if(previewUrl)URL.revokeObjectURL(previewUrl)});
+</script>
+</body>
+</html>
