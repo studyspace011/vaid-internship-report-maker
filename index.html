@@ -136,6 +136,12 @@ textarea.large{min-height:250px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){header{padding:9px 13px}.brand-name{font-size:18px}.save-state{font-size:10px;padding:6px 8px}main{padding:13px 12px 35px}.hero{padding:22px 18px;border-radius:23px}.card{padding:16px;border-radius:19px}.grid{grid-template-columns:1fr;gap:11px}.field.full{grid-column:auto}.logo-upload-grid{grid-template-columns:1fr}.upload-row{grid-template-columns:minmax(0,1fr) auto;padding:11px}.file-btn{padding:9px 10px}.actions{grid-template-columns:1fr}.progress{gap:5px}.progress span{font-size:9px;padding:8px 3px}.rating-row{grid-template-columns:minmax(0,1fr) 88px}.card h2{font-size:20px}}
 @media(max-width:360px){.save-state{gap:4px;padding:6px}.brand-sub{font-size:8px}.upload-row{grid-template-columns:1fr}.file-btn{justify-self:start}.file-list{grid-column:auto}}
+.tour{position:fixed;left:0;right:0;bottom:0;z-index:9000;padding:10px}.tour[hidden]{display:none}
+.tour-box{max-width:560px;margin:0 auto;background:#fff;border:2px solid #e8a317;border-radius:16px;padding:14px 16px;box-shadow:0 -6px 30px rgba(0,0,0,.28)}
+.tour-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#8a5a00}.tour-top button{background:none;border:0;color:#8a5a00;font-weight:700}
+.tour-box h3{margin:6px 0 4px;font:700 17px Georgia,serif}.tour-box p{margin:0 0 10px;font-size:14px;line-height:1.5}
+.tour-actions{display:flex;gap:8px}.tour-actions .btn{flex:1}.tour-hl{outline:3px solid #e8a317;outline-offset:4px;border-radius:16px}
+body.touring{padding-bottom:300px}.tour-sample{width:100%;margin:0 0 10px}.tour-sample[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -157,6 +163,7 @@ textarea.large{min-height:250px}
     <div class="eyebrow">Academic Report Workspace</div>
     <h1>Build your internship report, one section at a time.</h1>
     <p>Complete your details, personalize the course-based report, add supporting documents and export everything as one polished PDF.</p>
+    <button class="btn primary" id="tourStart" type="button" style="margin:10px 0">▶ Take a quick tour (2 min)</button>
     <div class="hero-meta"><span class="tag">Session 2024-28</span><span class="tag">Academic Year 2026</span><span class="tag">120 Internship Hours</span><span class="tag">PDF Export</span></div>
   </section>
   <nav class="progress" aria-label="Report sections">
@@ -271,6 +278,7 @@ textarea.large{min-height:250px}
     <div class="card-head"><div><div class="eyebrow">Final report</div><h2>Preview &amp; Download</h2><p class="card-intro">The generated report uses selectable PDF text, not full-page JPG screenshots. Uploaded PDFs are merged as PDF pages; uploaded images remain images.</p></div><div class="step-no">06</div></div>
     <div class="info-strip"><strong>Final PDF order:</strong> Cover, Declaration, Acknowledgement, uploaded certificates, Index, Preface, Executive Summary, Organization, report chapters, Main Project Report (if uploaded), Attendance, Log Book, Photographs, Student Feedback Form.</div>
     
+    <div class="info-strip" id="logoWarn" hidden></div>
     <div class="actions">
       <button class="btn secondary" id="previewBtn" type="button">◉ Preview PDF</button>
       <button class="btn primary" id="downloadBtn" type="button">↓ Download Final PDF</button>
@@ -473,8 +481,8 @@ async function loadFixedLogo(filename){
  try{
   const response=await fetch(new URL(filename,document.baseURI),{cache:'force-cache'});
   if(!response.ok)return null;
-  const blob=await response.blob();
-  return await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);});
+  const url=URL.createObjectURL(await response.blob());
+  return await new Promise(res=>{const im=new Image();im.onload=()=>{try{const k=Math.min(1,500/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/png'));}catch(e){res(null)}finally{URL.revokeObjectURL(url)}};im.onerror=()=>{URL.revokeObjectURL(url);res(null)};im.src=url;});
  }catch(error){return null;}
 }
 async function loadStaticCollegeLogos(){
@@ -510,12 +518,13 @@ function drawLogoPlaceholder(doc,x,y,size,label,logoData){
  }catch(e){}}
  doc.setFillColor(...C.soft);doc.setDrawColor(...C.line);doc.circle(x+size/2,y+size/2,size/2,'FD');doc.setTextColor(...C.amber);doc.setFont('times','bold');doc.setFontSize(Math.max(8,size*.72));doc.text(label, x+size/2, y+size*.64, {align:'center'});
 }
-function drawHeader(doc,section='INTERNSHIP PROJECT REPORT'){
- const u=window.__vaidLogoUniversity||null,c=window.__vaidLogoCollege||null;
- drawLogoPlaceholder(doc,17,8,15,'PU',u);
- doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(12);doc.text('PURNEA UNIVERSITY, PURNIA', 105, 13, {align:'center'});
- doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('MARWARI COLLEGE, KISHANGANJ', 105, 20, {align:'center'});
- doc.setFont('helvetica','normal');doc.setTextColor(...C.mute);doc.setFontSize(6.8);doc.text('(A Constituent Unit of Purnea University)', 105, 25, {align:'center'});
+function drawHeader(doc,section){
+ drawLogoPlaceholder(doc,17,8,17,'PU',window.__vaidLogoUniversity||null);
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(12.5);doc.text('PURNEA UNIVERSITY, PURNIA',38,13.5);
+ doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('MARWARI COLLEGE, KISHANGANJ',38,19.2);
+ doc.setFont('helvetica','normal');doc.setTextColor(...C.mute);doc.setFontSize(6.8);doc.text('(A Constituent Unit of Purnea University)',38,24.2);
+ doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...C.amber);doc.text('INTERNSHIP PROJECT REPORT',193,13.5,{align:'right'});
+ doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...C.mute);doc.text('Session '+(getStudent().session||'2024-28'),193,19.2,{align:'right'});
  doc.setDrawColor(...C.gold);doc.setLineWidth(.8);doc.line(17,29,193,29);doc.setDrawColor(...C.line);doc.setLineWidth(.25);doc.line(17,30.5,193,30.5);
  
 }
@@ -561,42 +570,51 @@ function addInfoTable(doc,rows,x=20,y=75,width=170){
  });return y;
 }
 function fitVal(doc,val,w,max,min){let z=max;doc.setFont('times','bold');while(z>min){doc.setFontSize(z);if(doc.getTextWidth(val)<=w)return{sz:z,lines:[val]};z-=.5}doc.setFontSize(min);return{sz:min,lines:doc.splitTextToSize(val,w).slice(0,2)}}
+function cell(doc,x,y,w,h,label,val,mx){
+ doc.setFillColor(253,244,222);doc.setDrawColor(...C.gold);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,2,2,'FD');doc.setFillColor(...C.gold);doc.rect(x,y+1.5,1.6,h-3,'F');
+ doc.setFont('helvetica','bold');doc.setFontSize(6.6);doc.setTextColor(...C.amber);doc.text(label.toUpperCase(),x+5,y+5);
+ const f=fitVal(doc,String(val),w-9,mx||12.5,8.5);doc.setFont('times','bold');doc.setFontSize(f.sz);doc.setTextColor(...C.ink);
+ if(f.lines.length>1)f.lines.forEach((l,k)=>doc.text(l,x+5,y+9.8+k*3.9));else doc.text(f.lines[0],x+5,y+h-4);
+}
 function addCover(doc,s){
- addFirstPage(doc);doc.setDrawColor(...C.gold);doc.setLineWidth(1.1);doc.rect(9,9,192,279,'S');doc.setDrawColor(...C.line);doc.setLineWidth(.5);doc.rect(13,13,184,263,'S');
- drawLogoPlaceholder(doc,28,20,24,'PU',window.__vaidLogoUniversity||null);drawLogoPlaceholder(doc,158,20,24,'MC',window.__vaidLogoCollege||null);
- doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(13);doc.text('PURNEA UNIVERSITY, PURNIA',105,28,{align:'center'});
- doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.text('MARWARI COLLEGE, KISHANGANJ',105,35,{align:'center'});
- doc.setFont('helvetica','normal');doc.setTextColor(...C.mute);doc.setFontSize(7);doc.text('(A Constituent Unit of Purnea University)',105,41,{align:'center'});
- doc.setDrawColor(...C.gold);doc.setLineWidth(1.2);doc.line(35,52,175,52);
- doc.setFillColor(...C.soft);doc.roundedRect(55,58,100,9,4,4,'F');doc.setTextColor(...C.amber);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text('INTERNSHIP PROJECT REPORT',105,64,{align:'center',charSpace:1});
- doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(27);doc.text('INTERNSHIP REPORT',105,84,{align:'center'});
- doc.setDrawColor(...C.gold);doc.setLineWidth(1);doc.line(67,90,143,90);
- doc.setFont('times','normal');doc.setFontSize(10.5);doc.setTextColor(...C.mute);doc.text('Submitted in partial fulfilment of the academic internship requirement',105,99,{align:'center'});
- doc.setFont('times','bold');doc.setFontSize(17);doc.setTextColor(...C.brown);doc.text('DEGREE OF '+s.stream.toUpperCase(),105,110,{align:'center'});
- doc.setFontSize(11);doc.text('Major: '+s.major+'   |   Minor: '+s.minor,105,118,{align:'center'});
- doc.setFillColor(250,226,150);doc.setDrawColor(...C.gold);doc.setLineWidth(.6);doc.roundedRect(32,123,146,12,3,3,'FD');
- const d=fitVal(doc,'DEPARTMENT OF '+String(s.department).toUpperCase(),136,15,9);doc.setFont('times','bold');doc.setFontSize(d.sz);doc.setTextColor(...C.brown);doc.text(d.lines[0],105,131,{align:'center'});
- doc.setFont('times','bold');doc.setFontSize(12);doc.text('PURNEA UNIVERSITY, PURNIA',105,147,{align:'center'});
- doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('Submitted to',105,155,{align:'center'});
- doc.setFont('times','bold');doc.setFontSize(13);doc.text('MARWARI COLLEGE, KISHANGANJ',105,163,{align:'center'});
- const rows=[['Student Name',s.name],['University Registration No.',s.registration],['College Roll No.',s.roll],['Programme / Semester',s.stream+' / '+s.semester],['Academic Session',s.session],['Academic Year',String(s.year)],['Internship Course',s.course]];
- let y=171;rows.forEach(([lab,val])=>{doc.setFillColor(253,244,222);doc.setDrawColor(...C.gold);doc.setLineWidth(.3);doc.roundedRect(25,y,160,11.5,2,2,'FD');doc.setFillColor(...C.gold);doc.rect(25,y,2.2,11.5,'F');
-  doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...C.brown);doc.text(lab.toUpperCase(),31,y+7);
-  const f=fitVal(doc,String(val),88,13.5,9);doc.setFont('times','bold');doc.setFontSize(f.sz);doc.setTextColor(...C.ink);
-  if(f.lines.length>1)f.lines.forEach((l,k)=>doc.text(l,95,y+5+k*3.8));else doc.text(f.lines[0],95,y+7.3);y+=13;});
- 
+ addFirstPage(doc);doc.setDrawColor(...C.gold);doc.setLineWidth(1.1);doc.rect(9,9,192,279,'S');doc.setDrawColor(...C.line);doc.setLineWidth(.5);doc.rect(13,13,184,271,'S');
+ doc.setFillColor(...C.gold);[[13,13],[197,13],[13,284],[197,284]].forEach(([x,y])=>doc.circle(x,y,1.6,'F'));
+ drawLogoPlaceholder(doc,24,20,26,'PU',window.__vaidLogoUniversity||null);drawLogoPlaceholder(doc,160,20,26,'MC',window.__vaidLogoCollege||null);
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(14);doc.text('PURNEA UNIVERSITY, PURNIA',105,31,{align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('MARWARI COLLEGE, KISHANGANJ',105,38.5,{align:'center'});
+ doc.setFont('helvetica','normal');doc.setTextColor(...C.mute);doc.setFontSize(7);doc.text('(A Constituent Unit of Purnea University)',105,44,{align:'center'});
+ doc.setDrawColor(...C.gold);doc.setLineWidth(1.2);doc.line(24,53,186,53);doc.setLineWidth(.3);doc.line(24,55,186,55);
+ doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(31);doc.text('INTERNSHIP REPORT',105,74,{align:'center'});
+ doc.setDrawColor(...C.gold);doc.setLineWidth(1);doc.line(70,80,140,80);
+ doc.setFont('times','normal');doc.setFontSize(10.5);doc.setTextColor(...C.mute);doc.text('Submitted in partial fulfilment of the requirement for the',105,89,{align:'center'});
+ doc.setFont('times','bold');doc.setFontSize(19);doc.setTextColor(...C.brown);doc.text('DEGREE OF '+s.stream.toUpperCase(),105,100,{align:'center'});
+ doc.setFontSize(11.5);doc.text('Major: '+s.major+'   |   Minor: '+s.minor,105,108.5,{align:'center'});
+ doc.setFillColor(250,226,150);doc.setDrawColor(...C.gold);doc.setLineWidth(.6);doc.roundedRect(30,114,150,22,3,3,'FD');
+ doc.setFont('helvetica','bold');doc.setFontSize(6.8);doc.setTextColor(...C.amber);doc.text('SUBMITTED TO',105,120,{align:'center'});
+ const d=fitVal(doc,'DEPARTMENT OF '+String(s.department).toUpperCase(),138,16,9);doc.setFont('times','bold');doc.setFontSize(d.sz);doc.setTextColor(...C.brown);doc.text(d.lines[0],105,128,{align:'center'});
+ doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.text('MARWARI COLLEGE, KISHANGANJ  ·  PURNEA UNIVERSITY, PURNIA',105,133.5,{align:'center'});
+ doc.setDrawColor(...C.gold);doc.setLineWidth(.4);doc.line(24,148,78,148);doc.line(132,148,186,148);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...C.amber);doc.text('STUDENT DETAILS',105,149.2,{align:'center'});
+ doc.setFillColor(253,244,222);doc.setDrawColor(...C.gold);doc.setLineWidth(.6);doc.roundedRect(24,153,162,22,2.5,2.5,'FD');doc.setFillColor(...C.gold);doc.rect(24,154.5,2,19,'F');
+ doc.setFont('helvetica','bold');doc.setFontSize(6.8);doc.setTextColor(...C.amber);doc.text('STUDENT NAME',30,159);
+ const n=fitVal(doc,String(s.name).toUpperCase(),150,20,11);doc.setFont('times','bold');doc.setFontSize(n.sz);doc.setTextColor(...C.ink);doc.text(n.lines[0],30,169);
+ cell(doc,24,179,79,15,'University Registration No.',s.registration);cell(doc,107,179,79,15,'College Roll No.',s.roll);
+ cell(doc,24,197,79,15,'Academic Session',s.session);cell(doc,107,197,79,15,'Academic Year',String(s.year));
+ cell(doc,24,215,162,15,'Programme / Semester',s.stream+'  ·  '+s.semester);
+ cell(doc,24,233,162,15,'Internship Course',s.course);
+ cell(doc,24,251,162,15,'Internship Organization',ORG+', Lucknow');
+ doc.setDrawColor(...C.gold);doc.setLineWidth(.4);doc.line(24,274,186,274);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(...C.mute);doc.text('Four-Year Undergraduate Programme (FYUGP)  ·  NEP-2020',105,279.5,{align:'center'});
 }
 function addDeclaration(doc,s){
  addBasePage(doc,'STUDENT DECLARATION');let y=addPageTitle(doc,'PART I - PRELIMINARY PAGES','Student Declaration','Declaration of originality and internship particulars');
  const t=`I, ${s.name}, a student of ${s.stream} at Marwari College, Kishanganj, under Purnea University, hereby declare that this Internship Project Report is prepared on the basis of the internship undertaken with ${ORG} in the course area of ${s.course}. The internship was completed for a total duration of 120 hours under the guidance of ${SUPERVISOR}.\n\nI declare that the descriptions and reflections included in this report have been prepared by me and are intended to represent my own learning and work. Any documents, photographs, examples or other supporting materials attached to the report are provided for academic documentation. Where information or assistance from another source has been used, it should be acknowledged appropriately.\n\nI further declare that I have reviewed the contents of this report and that I have not knowingly included false information. I understand that the report may be reviewed by the College, University or authorized academic representatives as part of the internship assessment process.`;
  y=addWrapped(doc,t,20,y,170,{size:10.8,lineHeight:5.6});
- y=Math.max(y+20,215);doc.setDrawColor(...C.line);doc.line(20,y,82,y);doc.line(128,y,190,y);doc.setFont('times','bold');doc.setFontSize(9);doc.setTextColor(...C.brown);doc.text('Date: __________________', 20, y+7);doc.text('Signature of Student', 190, y+7, {align:'right'});doc.setFont('times','normal');doc.text('Place: '+s.place, 20, y+14);doc.setFont('times','bold');doc.text(s.name, 190, y+14, {align:'right'});
+ y=Math.max(y+22,215);doc.setDrawColor(...C.ink);doc.setLineWidth(.3);doc.line(135,y,190,y);doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text('Date: ____________________',20,y+6);doc.text('Place: '+s.place,20,y+13);doc.setFont('times','bold');doc.text('Signature of Student',190,y+6,{align:'right'});doc.text(s.name,190,y+13,{align:'right'});
 }
 function addAcknowledgement(doc,s){
  addBasePage(doc,'ACKNOWLEDGEMENT');let y=addPageTitle(doc,'PART I - PRELIMINARY PAGES','Acknowledgement','Expression of gratitude');
  const t=`I would like to express my sincere gratitude to all the individuals and institutions who supported me during the completion of my internship and the preparation of this report.\n\nFirst, I am thankful to the management of ${ORG} for providing me with the opportunity to participate in the ${s.course} internship programme. I appreciate the learning support, instructions and exposure provided during the programme.\n\nI extend my respectful thanks to my internship supervisor, ${SUPERVISOR}, for guidance and for introducing the practical aspects of the selected course area. The learning activities helped me connect academic understanding with practical tasks and professional expectations.\n\nI am also grateful to Purnea University and Marwari College, Kishanganj, along with my Department and College Faculty Mentor, ${s.mentor}, for their academic guidance and encouragement. I acknowledge the support of my teachers, family members and friends, whose motivation helped me complete the internship requirements and prepare this report.\n\nFinally, I thank everyone who contributed directly or indirectly to this learning experience.`;
  y=addWrapped(doc,t,20,y,170,{size:10.7,lineHeight:5.5});
- y=Math.max(y+18,215);doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text('Date: __________________',20,y);doc.text('Place: '+s.place, 20, y+7);doc.setFont('times','bold');doc.text(s.name, 190, y+7, {align:'right'});doc.setFont('times','normal');doc.text('Student', 190, y+14, {align:'right'});
+ y=Math.max(y+22,215);doc.setDrawColor(...C.ink);doc.setLineWidth(.3);doc.line(135,y,190,y);doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text('Date: ____________________',20,y+6);doc.text('Place: '+s.place,20,y+13);doc.setFont('times','bold');doc.text('Signature of Student',190,y+6,{align:'right'});doc.text(s.name,190,y+13,{align:'right'});
 }
 function addPartOneIndex(doc){
  addBasePage(doc,'PART I - PRELIMINARY DOCUMENTS');let y=addPageTitle(doc,'PART I','Preliminary Documents','The following supporting documents are placed after this index page in the same order.');
@@ -642,15 +660,24 @@ function addPartFourIndex(doc){
 }
 const FB_RATINGS=['Excellent','Good','Excellent','Good','Excellent'];
 function addFeedbackPage(doc,s){
- addBasePage(doc);let y=addPageTitle(doc,'','Student Feedback Form','Course-specific student reflection');
- doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);doc.text('Student: '+s.name,20,y);doc.text('Roll No.: '+s.roll,135,y);doc.text('Course: '+s.course,20,y+6);doc.text('Organization: '+ORG,20,y+12);y+=21;
- doc.setFillColor(...C.soft);doc.rect(20,y-4,170,9,'F');doc.setFont('times','bold');doc.setFontSize(8.5);doc.setTextColor(...C.brown);doc.text('FEEDBACK STATEMENT',24,y+2);doc.text('RATING',186,y+2,{align:'right'});y+=11;
- (FEEDBACK_QUESTIONS[s.course]||[]).forEach((q,i)=>{const lines=doc.splitTextToSize((i+1)+'. '+q,128);const h=lines.length*4.4+6;doc.setDrawColor(...C.line);doc.roundedRect(20,y-5,170,h,2,2,'S');doc.setFont('times','normal');doc.setFontSize(9);doc.setTextColor(...C.ink);doc.text(lines,24,y);doc.setFont('times','bold');doc.setTextColor(...C.amber);doc.text(FB_RATINGS[i%5],186,y+(lines.length-1)*2.2,{align:'right'});y+=h+3;});
- [['Overall experience','Excellent'],['Would recommend to other students','Yes']].forEach(([a,b])=>{doc.setFillColor(...C.faint);doc.rect(20,y-4,170,9,'F');doc.setFont('times','bold');doc.setFontSize(9);doc.setTextColor(...C.brown);doc.text(a,24,y+1.5);doc.setTextColor(...C.amber);doc.text(b,186,y+1.5,{align:'right'});y+=11;});
- y+=3;doc.setFont('times','bold');doc.setFontSize(9.5);doc.setTextColor(...C.brown);doc.text('Detailed Comments',20,y);
- y=addWrapped(doc,resolveStudentTokens(DEFAULT_FEEDBACK_COMMENTS[s.course]||'',s)+'\n\nStrengths of the programme: structured course content, guided learning, flexible online access and practical activities.\n\nAreas for improvement: more live practice sessions, sample projects and quicker doubt-resolution support.',20,y+6,170,{size:9.2,lineHeight:4.8});
- if(y>258){addBasePage(doc);y=50;}
- y=Math.max(y+8,266);doc.setFont('times','normal');doc.setFontSize(9);doc.setTextColor(...C.ink);doc.text('Date: ______________   Place: '+s.place,20,y);doc.text('Signature of Student: ______________________',190,y,{align:'right'});
+ addBasePage(doc);let y=addPageTitle(doc,'','Student Feedback Form','');
+ doc.setFont('times','normal');doc.setFontSize(9.5);doc.setTextColor(...C.ink);
+ doc.text('Student: '+s.name,20,y);doc.text('Roll No.: '+s.roll,190,y,{align:'right'});
+ const cl=doc.splitTextToSize('Course: '+s.course,170);doc.text(cl,20,y+5.5);y+=5.5+cl.length*4.6;
+ doc.text('Organization: '+ORG,20,y);y+=7;
+ doc.setFillColor(...C.soft);doc.rect(20,y-4,170,8,'F');doc.setFont('times','bold');doc.setFontSize(8.5);doc.setTextColor(...C.brown);doc.text('FEEDBACK STATEMENT',24,y+1.3);doc.text('RATING',186,y+1.3,{align:'right'});y+=9;
+ (FEEDBACK_QUESTIONS[s.course]||[]).forEach((q,i)=>{doc.setFont('times','normal');doc.setFontSize(8.8);const lines=doc.splitTextToSize((i+1)+'. '+q,134),h=lines.length*4.1+4.4;
+  doc.setDrawColor(...C.line);doc.setLineWidth(.3);doc.roundedRect(20,y-4,170,h,2,2,'S');doc.setTextColor(...C.ink);doc.text(lines,24,y);
+  doc.setFont('times','bold');doc.setFontSize(9);doc.setTextColor(...C.amber);doc.text(FB_RATINGS[i%5],186,y+(lines.length-1)*2,{align:'right'});y+=h+2;});
+ doc.setFillColor(...C.faint);doc.rect(20,y-4,170,8,'F');doc.setFont('times','bold');doc.setFontSize(9);doc.setTextColor(...C.brown);
+ doc.text('Overall experience:',24,y+1.3);doc.setTextColor(...C.amber);doc.text('Excellent',70,y+1.3);doc.setTextColor(...C.brown);doc.text('Would recommend to other students:',105,y+1.3);doc.setTextColor(...C.amber);doc.text('Yes',188,y+1.3,{align:'right'});y+=11;
+ doc.setFont('times','bold');doc.setFontSize(9.5);doc.setTextColor(...C.brown);doc.text('Detailed Comments',20,y);
+ const txt=resolveStudentTokens(DEFAULT_FEEDBACK_COMMENTS[s.course]||'',s)+'\n\nStrengths: structured content, guided learning, flexible online access and practical activities.\nAreas for improvement: more live practice, sample projects and quicker doubt support.';
+ const room=258-(y+5);let z=9.2,lines;doc.setFont('times','normal');
+ for(;z>=6.8;z-=.4){doc.setFontSize(z);lines=doc.splitTextToSize(txt,170);if(lines.length*z*.3528*1.15<=room)break;}
+ lines=lines.slice(0,Math.floor(room/(z*.3528*1.15)));doc.setTextColor(...C.ink);doc.text(lines,20,y+5);
+ const b=268;doc.setDrawColor(...C.ink);doc.setLineWidth(.3);doc.line(135,b,190,b);doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);
+ doc.text('Date: ____________________',20,b+6);doc.text('Place: '+s.place,20,b+13);doc.setFont('times','bold');doc.text('Signature of Student',190,b+6,{align:'right'});doc.text(s.name,190,b+13,{align:'right'});
 }
 function countPdfPages(pdfBytes){return PDFLib.PDFDocument.load(pdfBytes,{ignoreEncryption:true}).then(p=>p.getPageCount())}
 async function countFiles(files){let total=0;for(const f of files){if(f.type==='application/pdf'||f.name.toLowerCase().endsWith('.pdf')){try{total+=await countPdfPages(await f.arrayBuffer())}catch(e){throw new Error('Could not read PDF: '+f.name+'. It may be password-protected or damaged.')}}else total+=1;}return total;}
@@ -732,6 +759,34 @@ $('downloadBtn').addEventListener('click',async()=>{try{setStatus('Preparing fin
 setSavedState('Saved on this device');
 setTimeout(()=>{$('splash').classList.add('out');$('app').classList.add('reveal');},3000);
 window.addEventListener('beforeunload',()=>{if(previewUrl)URL.revokeObjectURL(previewUrl)});
+</script>
+<div class="tour" id="tour" hidden><div class="tour-box"><div class="tour-top"><span id="tourStep"></span><button id="tourSkip" type="button">Close ✕</button></div><h3 id="tourTitle"></h3><p id="tourText"></p><button class="btn secondary tour-sample" id="tourSample" type="button" hidden>Fill sample data to see how it looks</button><div class="tour-actions"><button class="btn secondary" id="tourBack" type="button">Back</button><button class="btn primary" id="tourNext" type="button">Next</button></div></div></div>
+<script>
+(function(){
+const $=i=>document.getElementById(i);
+const steps=[
+['.hero','Welcome','This site makes your complete internship report as one PDF, on your phone. It takes about 10 minutes. Nothing you type is saved or uploaded anywhere, so finish in one sitting. Keep ready: offer letter, admit card, certificates, attendance PDF and photos. Want to see a finished report first? Use the sample button below, then refresh the page to clear it.'],
+['#student-card','Step 1 · Your details','Write your name exactly as in university records. Registration No. and Roll No. are on your admit card. Major and Minor are your Group subjects; Department is your Major (e.g. Economics). The cover page shows all of these in large print, so check spelling.'],
+['#internship-card','Step 2 · Internship details','Choose the course you actually completed. Enter the Ref. No. and dates exactly as in your offer letter. Add your college Faculty Mentor name. Mode is Online for SelfCode internships.'],
+['#report-card','Step 3 · Report content','Every section is pre-filled for your course. Read each one and change it to match what you really did, because the viva is based on this. Name, degree and course are added automatically in the Preface. Do not submit the same text as another student.'],
+['#documents-card','Step 4 · Documents','Upload what you have: consent and acceptance letters, completion certificate, college mentor certificate (Annexure-IV), attendance sheet, log book, GI-tagged photos, and your separate Main Project Report (20-40 pages, one PDF). PDF, JPG and PNG are accepted. Missing ones are simply skipped and left out of the Index.'],
+['#export-card','Step 5 · Preview and download','Tap Preview first and check the cover, the Index page numbers and your photos. If something is wrong, fix it above and preview again. Then tap Download Final PDF. It can take up to a minute, so keep the screen on.'],
+['#export-card','Before you submit','Print the PDF, then sign the Declaration, Acknowledgement and Feedback Form. Keep a soft copy. Check that attendance shows at least 80 percent and 120 hours, as the university requires.']];
+let i=0;
+function show(n){i=n;document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));
+ const [sel,t,x]=steps[n];const el=document.querySelector(sel);if(el){el.classList.add('tour-hl');el.scrollIntoView({behavior:'smooth',block:'start'});}
+ $('tourStep').textContent='Tour '+(n+1)+' of '+steps.length;$('tourTitle').textContent=t;$('tourText').textContent=x;
+ $('tourSample').hidden=n!==0;$('tourBack').disabled=n===0;$('tourNext').textContent=n===steps.length-1?'Done':'Next';}
+function open(){$('tour').hidden=false;document.body.classList.add('touring');show(0);}
+function close(){$('tour').hidden=true;document.body.classList.remove('touring');document.querySelectorAll('.tour-hl').forEach(e=>e.classList.remove('tour-hl'));}
+$('tourStart').onclick=open;$('tourSkip').onclick=close;
+$('tourBack').onclick=()=>show(Math.max(0,i-1));
+$('tourNext').onclick=()=>i>=steps.length-1?close():show(i+1);
+$('tourSample').onclick=()=>{const v={studentName:'SAMPLE STUDENT',major:'Economics',minor:'Political Science',department:'Economics',registration:'2432B000000',roll:'23140000',mentor:'Sample Mentor',offerRef:'SELF/2026/INT/0000',startDate:'2026-11-10',endDate:'2026-12-10'};
+ Object.entries(v).forEach(([k,val])=>{const e=$(k);if(e){e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}});
+ $('tourText').textContent='Sample data filled. Scroll to Preview & Download and tap Preview PDF. Refresh this page afterwards to clear the sample before filling your own details.';};
+loadStaticCollegeLogos().then(()=>{const m=[];if(!window.__vaidLogoUniversity)m.push('logo-purnea.png');if(!window.__vaidLogoCollege)m.push('logo-marwari.png');if(m.length){const w=$('logoWarn');w.hidden=false;w.textContent='Logo file not found: '+m.join(', ')+'. A round placeholder will be printed instead. Add the file next to this page.';}});
+})();
 </script>
 </body>
 </html>
