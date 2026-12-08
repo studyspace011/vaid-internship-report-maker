@@ -532,10 +532,27 @@ function drawFooter(doc){}
 function addBasePage(doc,section){doc.addPage();drawHeader(doc,section);drawFooter(doc);return 1}
 function addFirstPage(doc){doc.setFillColor(255,253,248);doc.rect(0,0,210,297,'F');}
 function setBodyFont(doc,size=10.5,bold=false){doc.setFont('times',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...C.ink)}
+function measure(doc,t,b,size){doc.setFont('times',b?'bold':'normal');doc.setFontSize(size);return doc.getTextWidth(t);}
+function boldRegex(){const t=(window.__boldTerms||[]).filter(x=>x&&String(x).length>2&&!/^_+$/.test(x)).map(String).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));return t.length?new RegExp('('+t.join('|')+')','g'):null;}
+function runsOf(para,base){const re=boldRegex();if(!re)return [{t:para,b:base}];const out=[];let last=0,m;while((m=re.exec(para))){if(m.index>last)out.push({t:para.slice(last,m.index),b:base});out.push({t:m[0],b:true});last=m.index+m[0].length;}if(last<para.length)out.push({t:para.slice(last),b:base});return out;}
+function richLines(doc,para,width,size,baseBold){
+ const toks=[];runsOf(para,baseBold).forEach(r=>r.t.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){toks.push({sp:true});return;}
+  const prev=toks[toks.length-1],part={t:tok,b:r.b,w:measure(doc,tok,r.b,size)};if(prev&&!prev.sp){prev.parts.push(part);prev.w+=part.w;}else toks.push({parts:[part],w:part.w});}));
+ const sp=measure(doc,' ',false,size),lines=[];let cur=[],cw=0;
+ toks.forEach(t=>{if(t.sp)return;const add=cur.length?sp+t.w:t.w;if(cur.length&&cw+add>width){lines.push(cur);cur=[t];cw=t.w;}else{cur.push(t);cw+=add;}});
+ if(cur.length)lines.push(cur);return lines.length?lines:[[]];
+}
+function drawRichLine(doc,ln,x,y,width,size,justify){
+ const sp=measure(doc,' ',false,size);let total=0;ln.forEach(w=>total+=w.w);const gaps=ln.length-1;
+ const extra=justify&&gaps>0?Math.max(0,(width-total-gaps*sp)/gaps):0;let cx=x;
+ ln.forEach(w=>{w.parts.forEach(p=>{doc.setFont('times',p.b?'bold':'normal');doc.setFontSize(size);doc.text(p.t,cx,y);cx+=p.w;});cx+=sp+extra;});
+}
+function richLine1(doc,txt,x,y,size){drawRichLine(doc,richLines(doc,txt,1000,size,false)[0],x,y,1000,size,false);}
 function addWrapped(doc,text,x,y,width,{size=10.5,lineHeight=5.3,bold=false,align='justify',color=C.ink}={}){
- doc.setFont('times',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...color);
- const paras=textParagraphs(text);let yy=y;
- for(const para of paras){const lines=doc.splitTextToSize(para,width);for(const line of lines){if(yy>PAGE.bottom){addBasePage(doc,'CONTINUED');yy=44;doc.setFont('times',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...color);}const last=line===lines[lines.length-1];doc.text(line,x,yy,last||align!=='justify'?{align:align==='justify'?'left':align}:{align:'justify',maxWidth:width});yy+=lineHeight;}yy+=lineHeight*.75;}
+ doc.setFontSize(size);doc.setTextColor(...color);let yy=y;
+ for(const para of textParagraphs(text)){const lines=richLines(doc,para,width,size,bold);
+  lines.forEach((ln,li)=>{if(yy>PAGE.bottom){addBasePage(doc,'CONTINUED');yy=44;doc.setTextColor(...color);}drawRichLine(doc,ln,x,yy,width,size,align==='justify'&&li<lines.length-1);yy+=lineHeight;});
+  yy+=lineHeight*.75;}
  return yy;
 }
 function addPageTitle(doc,kicker,title,subtitle=''){
@@ -552,20 +569,21 @@ function addContentPage(doc,kicker,title,content,subtitle=''){
 }
 function addSectionPages(doc,kicker,title,content,subtitle=''){
  addBasePage(doc,title.toUpperCase());const start=doc.getNumberOfPages();
- let y=addPageTitle(doc,kicker,title,subtitle);
- const paras=textParagraphs(content);doc.setFont('times','normal');doc.setFontSize(10.5);doc.setTextColor(...C.ink);
- for(const para of paras){const lines=doc.splitTextToSize(para,170);for(const line of lines){if(y>PAGE.bottom){addBasePage(doc,title+' - CONTINUED');doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(17);doc.text(title+' (Continued)',20,50);doc.setDrawColor(...C.gold);doc.line(20,55,74,55);y=66;doc.setFont('times','normal');doc.setFontSize(10.5);doc.setTextColor(...C.ink);}doc.text(line,20,y);y+=5.4;}y+=4;}
+ let y=addPageTitle(doc,kicker,title,subtitle);doc.setTextColor(...C.ink);
+ for(const para of textParagraphs(content)){const lines=richLines(doc,para,170,10.5,false);
+  lines.forEach((ln,li)=>{if(y>PAGE.bottom){addBasePage(doc,title+' - CONTINUED');doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(17);doc.text(title+' (Continued)',20,50);doc.setDrawColor(...C.gold);doc.line(20,55,74,55);y=66;doc.setTextColor(...C.ink);}
+   drawRichLine(doc,ln,20,y,170,10.5,li<lines.length-1);y+=5.4;});y+=4;}
  return {start,end:doc.getNumberOfPages()};
 }
 function addInfoTable(doc,rows,x=20,y=75,width=170){
  const labelW=54;rows.forEach(([label,value])=>{
   doc.setFont('times','bold');doc.setFontSize(9.2);const ll=doc.splitTextToSize(String(label),labelW-5);
-  doc.setFont('times','normal');const vv=doc.splitTextToSize(String(value),width-labelW-8);
+  const vb=(window.__boldTerms||[]).includes(String(value));doc.setFont('times',vb?'bold':'normal');const vv=doc.splitTextToSize(String(value),width-labelW-8);
   const h=Math.max(ll.length,vv.length)*4.6+5;
   if(y+h>PAGE.bottom){addBasePage(doc,'ORGANIZATION PROFILE - CONTINUED');y=44;}
   doc.setFillColor(...C.faint);doc.rect(x,y-3,width,h,'F');doc.setDrawColor(...C.line);doc.rect(x,y-3,width,h,'S');
   doc.setTextColor(...C.brown);doc.setFont('times','bold');doc.setFontSize(9.2);doc.text(ll,x+3,y+1);
-  doc.setTextColor(...C.ink);doc.setFont('times','normal');doc.text(vv,x+labelW+3,y+1);
+  doc.setTextColor(...C.ink);doc.setFont('times',vb?'bold':'normal');doc.text(vv,x+labelW+3,y+1);
   y+=h;
  });return y;
 }
@@ -662,9 +680,9 @@ const FB_RATINGS=['Excellent','Good','Excellent','Good','Excellent'];
 function addFeedbackPage(doc,s){
  addBasePage(doc);let y=addPageTitle(doc,'','Student Feedback Form','');
  doc.setFont('times','normal');doc.setFontSize(9.5);doc.setTextColor(...C.ink);
- doc.text('Student: '+s.name,20,y);doc.text('Roll No.: '+s.roll,190,y,{align:'right'});
- const cl=doc.splitTextToSize('Course: '+s.course,170);doc.text(cl,20,y+5.5);y+=5.5+cl.length*4.6;
- doc.text('Organization: '+ORG,20,y);y+=7;
+ richLine1(doc,'Student: '+s.name,20,y,9.5);doc.setFont('times','normal');doc.setFontSize(9.5);doc.text('Roll No.: '+s.roll,190,y,{align:'right'});
+ const cl=richLines(doc,'Course: '+s.course,170,9.5,false);cl.forEach((ln,k)=>drawRichLine(doc,ln,20,y+5.5+k*4.6,170,9.5,false));y+=5.5+cl.length*4.6;
+ richLine1(doc,'Organization: '+ORG,20,y,9.5);y+=7;
  doc.setFillColor(...C.soft);doc.rect(20,y-4,170,8,'F');doc.setFont('times','bold');doc.setFontSize(8.5);doc.setTextColor(...C.brown);doc.text('FEEDBACK STATEMENT',24,y+1.3);doc.text('RATING',186,y+1.3,{align:'right'});y+=9;
  (FEEDBACK_QUESTIONS[s.course]||[]).forEach((q,i)=>{doc.setFont('times','normal');doc.setFontSize(8.8);const lines=doc.splitTextToSize((i+1)+'. '+q,134),h=lines.length*4.1+4.4;
   doc.setDrawColor(...C.line);doc.setLineWidth(.3);doc.roundedRect(20,y-4,170,h,2,2,'S');doc.setTextColor(...C.ink);doc.text(lines,24,y);
@@ -673,9 +691,9 @@ function addFeedbackPage(doc,s){
  doc.text('Overall experience:',24,y+1.3);doc.setTextColor(...C.amber);doc.text('Excellent',70,y+1.3);doc.setTextColor(...C.brown);doc.text('Would recommend to other students:',105,y+1.3);doc.setTextColor(...C.amber);doc.text('Yes',188,y+1.3,{align:'right'});y+=11;
  doc.setFont('times','bold');doc.setFontSize(9.5);doc.setTextColor(...C.brown);doc.text('Detailed Comments',20,y);
  const txt=resolveStudentTokens(DEFAULT_FEEDBACK_COMMENTS[s.course]||'',s)+'\n\nStrengths: structured content, guided learning, flexible online access and practical activities.\nAreas for improvement: more live practice, sample projects and quicker doubt support.';
- const room=258-(y+5);let z=9.2,lines;doc.setFont('times','normal');
- for(;z>=6.8;z-=.4){doc.setFontSize(z);lines=doc.splitTextToSize(txt,170);if(lines.length*z*.3528*1.15<=room)break;}
- lines=lines.slice(0,Math.floor(room/(z*.3528*1.15)));doc.setTextColor(...C.ink);doc.text(lines,20,y+5);
+ const room=258-(y+5);let z=9.2,L;
+ for(;z>=6.8;z-=.4){L=[];txt.split('\n').forEach(p=>{if(!p.trim())L.push(null);else richLines(doc,p,170,z,false).forEach(l=>L.push(l));});if(L.length*z*.3528*1.15<=room)break;}
+ L=L.slice(0,Math.floor(room/(z*.3528*1.15)));doc.setTextColor(...C.ink);L.forEach((ln,k)=>{if(ln)drawRichLine(doc,ln,20,y+5+k*z*.3528*1.15,170,z,false);});
  const b=268;doc.setDrawColor(...C.ink);doc.setLineWidth(.3);doc.line(135,b,190,b);doc.setFont('times','normal');doc.setFontSize(10);doc.setTextColor(...C.ink);
  doc.text('Date: ____________________',20,b+6);doc.text('Place: '+s.place,20,b+13);doc.setFont('times','bold');doc.text('Signature of Student',190,b+6,{align:'right'});doc.text(s.name,190,b+13,{align:'right'});
 }
@@ -696,6 +714,7 @@ function makeTocEntries(meta,c,ext){
  return E;
 }
 function createReportBase(s,tocEntries){
+ window.__boldTerms=[s.name,ORG,s.course,SUPERVISOR,'Purnea University, Purnia','Marwari College, Kishanganj','Marwari College Kishanganj','Marwari College','Purnea University'];
  const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
  addCover(doc,s);addDeclaration(doc,s);addAcknowledgement(doc,s);
  const meta={};addTOC(doc,tocEntries);meta.toc=doc.getNumberOfPages();
